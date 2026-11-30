@@ -76,8 +76,8 @@ img{display:block;max-width:100%;height:auto}
 .vault{padding:clamp(56px,8vw,120px) var(--gut);display:grid;gap:22px;justify-items:start}
 .vault h2{margin:0;font:400 clamp(30px,3.6vw,54px)/1.05 var(--f-display);font-style:italic}
 .vault figure{margin:0;width:min(1100px,100%)}
-.vault picture{display:block}
-.vault img{border-radius:12px;border:1px solid var(--line);width:100%}
+.vault video{display:block;height:auto}
+.vault img,.vault video{border-radius:12px;border:1px solid var(--line);width:100%}
 .vault figcaption{margin-top:14px;max-width:62ch;color:var(--mute);font-size:15px}
 
 /* IV. facts */
@@ -151,8 +151,8 @@ img{display:block;max-width:100%;height:auto}
 <section class="vault">
   <span class="k">In the vault</span>
   <h2>The same board, beside whatever you are working on.</h2>
-  <figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="f/demo-still.jpg"><img src="demo.webp" alt="Obsidian with a Japanese study dashboard open and the Next deadlines sidebar beside it. The camera moves in on the nearest deadline: 5 days left, Tight at 1 h a day, Start today, Waiting 6 days. The share button copies the image, then the card opens." loading="lazy" width="960" height="600"></picture>
-  <figcaption>The sidebar opens from the hourglass in the ribbon. The next deadline also sits in the status bar, and a <code>tasknotes-countdown</code> block puts the nearest few in your daily note.</figcaption></figure>
+  <figure><video class="vid" src="demo.mp4" poster="f/demo-still.jpg" autoplay muted loop playsinline preload="metadata" width="2200" height="1374" aria-label="A daily note with a deadlines block. The Next deadlines sidebar opens beside it: Photo book for Mum, 4 days left, 88% of the time gone, three steps with when to start each. Share as image saves the card to the vault."></video>
+  <figcaption>A <code>tasknotes-countdown</code> block puts the nearest few in your daily note; Share saves a card as an image.</figcaption></figure>
 </section>
 
 <ul class="facts">
@@ -192,6 +192,7 @@ img{display:block;max-width:100%;height:auto}
   document.querySelectorAll('.rows [data-flap]').forEach(el => io.observe(el));
 })();
 </script>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video.vid').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true})</script>
 <script data-goatcounter="https://rexxall.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
