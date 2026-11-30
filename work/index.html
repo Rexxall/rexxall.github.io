@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>作品集 · アブドゥヘリリ アブドゥレヘ マン</title>
+<meta name="title-ja" content="作品集 · アブドゥヘリリ アブドゥレヘ マン">
+<meta name="title-zh" content="作品集 · ABUDUHELILI ABUDUREHE MAN（Rex）">
+<meta name="description" content="医学部出身。身近な困りごとを見つけて、Obsidian のプラグインとして公開まで仕上げた 8 本の記録。">
+<link rel="icon" href="../assets/icons/video-summary-light.svg">
+<link rel="stylesheet" href="work.css">
+<style>
+.who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:14px;color:var(--ink2)}
+.who .name{font-weight:700;color:var(--ink);letter-spacing:.02em}
+h1{margin-top:12px}
+.facts{list-style:none;padding:0;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{font-size:13.5px;background:var(--soft);border-radius:8px;padding:5px 10px}
+.stats{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.stats>div{padding:14px 18px 0 0}
+.stats>div+div{padding-left:18px;border-left:1px solid var(--line)}
+.stats .v{font-size:34px;line-height:1.1}
+.stats .k{font-size:13px;color:var(--ink2);margin-top:4px}
+.cases{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.case{display:flex;flex-direction:column;text-decoration:none;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s cubic-bezier(.2,.8,.2,1)}
+.case:hover{box-shadow:0 0 0 1px var(--ink3)}
+.case:active{transform:scale(.99)}
+.case:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.case img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
+.case .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.case .t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.case .t img{width:22px;height:22px;border:0;border-radius:5px;aspect-ratio:auto}
+.case p{font-size:15px;line-height:1.65}
+.case .m{margin-top:auto;padding-top:8px;font-size:13px;color:var(--ink2);display:flex;justify-content:space-between;gap:12px}
+.case .m span:last-child{color:var(--acc);font-weight:600}
+.tbl{margin-top:16px;width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th{font-size:12px;font-weight:600;color:var(--ink3);text-align:left;padding:0 12px 8px 0;border-bottom:2px solid var(--ink)}
+.tbl td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:baseline;line-height:1.6}
+.tbl td:first-child{white-space:nowrap;font-weight:600}
+.tbl td:first-child img{width:18px;height:18px;border-radius:4px;vertical-align:-3px;margin-right:8px}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:0}
+.tbl th.n{text-align:right;padding-right:0}
+.tbl a{text-decoration-color:var(--line)}
+.bg{margin-top:20px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 20px;font-size:15px}
+.bg dt{font-size:13px;color:var(--ink3);font-weight:600;padding-top:2px}
+.contact{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:var(--ink2);align-items:baseline}
+.contact b{color:var(--ink)}
+.contact .mail{font-family:var(--mono);color:var(--ink);user-select:all}
+@media (max-width:760px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--line);padding:12px 0}.tbl td{border:0;padding:0}.tbl td:nth-child(2){grid-column:1/-1;grid-row:2;color:var(--ink2);font-size:14px;margin-top:2px}.cases{grid-template-columns:1fr}.stats .v{font-size:28px}.tbl .hide{display:none}.bg{grid-template-columns:1fr;gap:2px}.bg dd{margin-bottom:10px}}
+@media (prefers-reduced-motion:reduce){.case{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="sig" href="../" aria-label="Rex">R.</a>
+ <span class="path"><a href="../">rexxall.github.io</a><span>/</span><span><span class="ja">作品集</span><span class="zh">作品集</span></span></span>
+ <span class="lang" role="group" aria-label="言語 / 语言"><button type="button" data-l="ja" aria-pressed="true">日本語</button><button type="button" data-l="zh" aria-pressed="false">中文</button></span>
+</header>
+
+<main>
+<div class="who"><span class="name">ABUDUHELILI ABUDUREHE MAN</span><span class="ja">アブドゥヘリリ　アブドゥレヘ　マン（Rex）</span><span class="zh">Rex</span></div>
+<h1><span class="ja"><span class="nw">身近な困りごとを見つけて、</span><span class="nw">使える道具に仕上げています。</span></span><span class="zh">发现身边的麻烦，<span class="nw">做成别人能用的工具。</span></span></h1>
+<p class="lead"><span class="ja">医学部を卒業し、いまは東京で日本語を学びながら、ノートアプリ Obsidian のプラグインを <b>8 本</b>公式の一覧に公開しています。<b>問題を見つける・要件を決める・画面を設計する・確かめる・公開する</b>までを自分で担当し、実装は AI コーディングツールに任せています。</span><span class="zh">医学本科毕业，现在在东京学日语，同时在笔记软件 Obsidian 的官方目录里公开了 <b>8 个插件</b>。<b>发现问题、定需求、设计界面、测试、发布</b>都由我负责，代码交给 AI 编程工具实现。</span></p>
+<ul class="facts">
+ <li><span class="ja">医学士（臨床実習 約 48 週）</span><span class="zh">医学学士（临床实习约 48 周）</span></li>
+ <li><span class="ja">日本語 JLPT N2（12 月 N1 受験）</span><span class="zh">日语 JLPT N2（12 月考 N1）</span></li>
+ <li><span class="ja">英語 TOEIC 965</span><span class="zh">英语 TOEIC 965</span></li>
+ <li><span class="ja">入社可能 2027 年 4 月</span><span class="zh">可入职 2027 年 4 月</span></li>
+</ul>
+
+<div class="stats">
+ <div><div class="v num">8</div><div class="k"><span class="ja">公式一覧に公開したプラグイン</span><span class="zh">个插件上了官方目录</span></div></div>
+ <div><div class="v num">895</div><div class="k"><span class="ja">累計ダウンロード（更新を含む）</span><span class="zh">次累计下载（含更新）</span></div></div>
+ <div><div class="v num">111</div><div class="k"><span class="ja">回の公開（GitHub リリース）</span><span class="zh">次发布（GitHub release）</span></div></div>
+</div>
+
+<h2><span class="ja">二つの事例</span><span class="zh">两个案例</span></h2>
+<p class="sub"><span class="ja">どんな問題を見つけ、何を判断し、何を作り、どうなったか。</span><span class="zh">发现了什么问题，怎么判断，做了什么，结果如何。</span></p>
+<div class="cases">
+ <a class="case vs" href="video-summary/">
+  <img src="../video-summary/demo-poster.jpg" width="1920" height="1200" alt="">
+  <span class="b"><span class="t"><img src="../assets/icons/video-summary-light.svg" alt="">Video Summary</span>
+  <p><span class="ja">動画のリンクから、話された時刻付きの要点ノートを作る。自分用の自動化から 1 年半育て、その場で試せます。</span><span class="zh">从视频链接生成每条要点都带时间的笔记。从自用的自动化开始做了一年半，页面上可以直接试。</span></p>
+  <span class="m"><span><span class="num">175</span> <span class="ja">ダウンロード · 38 回公開</span><span class="zh">次下载 · 38 次发布</span></span><span><span class="ja">試してみる →</span><span class="zh">去试试 →</span></span></span></span>
+ </a>
+ <a class="case aa" href="ai-accounting/">
+  <img src="../ai-accounting/f/review.jpg" width="2330" height="1320" alt="">
+  <span class="b"><span class="t"><img src="../assets/icons/ai-accounting-light.svg" alt="">AI Accounting</span>
+  <p><span class="ja">レシートや明細から多通貨の家計簿を作る。AI は下書きだけ、記帳は人が確認してから。</span><span class="zh">用小票和账单记多币种的账。AI 只起草，人核对后才写进账本。</span></p>
+  <span class="m"><span><span class="num">117</span> <span class="ja">ダウンロード · 11 回公開</span><span class="zh">次下载 · 11 次发布</span></span><span><span class="ja">事例を読む →</span><span class="zh">看案例 →</span></span></span></span>
+ </a>
+</div>
+
+<h2><span class="ja">ほかの 6 本</span><span class="zh">其他 6 个</span></h2>
+<table class="tbl">
+ <thead><tr><th><span class="ja">名前</span><span class="zh">名称</span></th><th><span class="ja">何をするか</span><span class="zh">做什么</span></th><th class="n"><span class="ja">DL</span><span class="zh">下载</span></th><th class="n hide"><span class="ja">公開</span><span class="zh">发布</span></th></tr></thead>
+ <tbody>
+  <tr><td><img src="../assets/icons/ai-assistant-suite-light.svg" alt=""><a href="https://github.com/Rexxall/obsidian-ai-assistant-suite">AI Assistant Suite</a></td><td><span class="ja">タイトル・タグ・フォルダ・整えた本文を AI が提案。チェックした行だけ反映し、いつでも取り消せる</span><span class="zh">AI 建议标题、标签、文件夹和整理后的正文；只写入勾选的行，随时可撤销</span></td><td class="n">149</td><td class="n hide">13</td></tr>
+  <tr><td><img src="../assets/icons/git-note-history-light.svg" alt=""><a href="../git-note-history/">Git Note History</a></td><td><span class="ja">ノートの Git 履歴を検索し、消した一文とそのコミットを見つけ、その部分だけ戻す</span><span class="zh">搜索笔记的 Git 历史，找到删掉的那句话和对应提交，只恢复那一段</span></td><td class="n">133</td><td class="n hide">18</td></tr>
+  <tr><td><img src="../assets/icons/polyglot-helper-light.svg" alt=""><a href="../polyglot-helper/">Polyglot Helper</a></td><td><span class="ja">読んでいる場所で英単語・日本語を引き、単語カードにして復習。活用形も原形に戻す</span><span class="zh">在阅读的地方查英语、日语生词，做成单词卡复习；变形也能还原成原形</span></td><td class="n">107</td><td class="n hide">12</td></tr>
+  <tr><td><img src="../assets/icons/japan-work-secretary-light.svg" alt=""><a href="https://github.com/Rexxall/japan-work-secretary">Japan Work Secretary</a></td><td><span class="ja">留学生のアルバイト管理。7 日間で 28 時間を超える前に警告し、給与明細どおりに計算する</span><span class="zh">留学生打工管理：任意 7 天快超过 28 小时前提醒，工资按工资单的算法计算</span></td><td class="n">75</td><td class="n hide">9</td></tr>
+  <tr><td><img src="../assets/icons/tasknotes-countdown-light.svg" alt=""><a href="../tasknotes-countdown/">TaskNotes Countdown</a></td><td><span class="ja">締切まで間に合うかを判定。1 日に必要な時間と、各ステップの開始日を出す</span><span class="zh">判断截止前还来不来得及：给出每天需要的时间和每一步最晚的开始日</span></td><td class="n">74</td><td class="n hide">3</td></tr>
+  <tr><td><img src="../assets/icons/pass-countdown-light.svg" alt=""><a href="https://github.com/Rexxall/obsidian-pass-countdown">Pass Countdown</a></td><td><span class="ja">回数券の残り回数・残り時間・次に使い始める日を表示し、期限前に通知する</span><span class="zh">显示次卡剩余次数、剩余时间和下一张的开始日，到期前提醒</span></td><td class="n">65</td><td class="n hide">7</td></tr>
+ </tbody>
+</table>
+<p class="foot"><span class="ja">ダウンロード数は Obsidian 公式の統計（2026/11/29、更新を含み人数ではない）。公開回数は GitHub のリリース数。</span><span class="zh">下载数来自 Obsidian 官方统计（2026/11/29，含更新，不是人数）。发布次数是 GitHub release 数。</span></p>
+
+<h2><span class="ja">経歴</span><span class="zh">背景</span></h2>
+<dl class="bg">
+ <dt><span class="ja">学歴</span><span class="zh">学历</span></dt><dd><span class="ja">医学士（臨床医学・5 年制、臨床実習 約 48 週）。医療現場の用語と業務の流れを理解しています。</span><span class="zh">医学学士（临床医学五年制，临床实习约 48 周），熟悉医疗现场的术语和工作流程。</span></dd>
+ <dt><span class="ja">いま</span><span class="zh">现在</span></dt><dd><span class="ja">東京の日本語学校に在学（2027 年 3 月修了予定）</span><span class="zh">在东京的日语学校就读（2027 年 3 月结业）</span></dd>
+ <dt><span class="ja">担当の範囲</span><span class="zh">负责范围</span></dt><dd><span class="ja">要件・画面設計・動作確認・公開。実装は AI コーディングツール（Claude Code、Codex）</span><span class="zh">需求、界面设计、测试、发布。代码由 AI 编程工具（Claude Code、Codex）实现</span></dd>
+</dl>
+
+<div class="contact"><span><b><span class="ja">連絡先</span><span class="zh">联系方式</span></b></span><span class="mail">abuduhelili.a.man@gmail.com</span><a href="https://github.com/Rexxall">GitHub</a><a href="../"><span class="ja">プラグインのサイト</span><span class="zh">插件主页</span></a><span class="sig" style="margin-left:auto;font:italic 600 19px/1 Georgia,serif;color:var(--ink)">R.</span></div>
+</main>
+<script src="work.js"></script>
+</body>
+</html>
