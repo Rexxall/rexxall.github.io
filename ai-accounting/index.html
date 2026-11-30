@@ -61,6 +61,7 @@ h1{margin:0;font:600 clamp(24px,4.6vw,34px)/1.2 var(--f-mono);letter-spacing:-.0
   border-radius:6px;overflow:hidden;background:#0d0d10;box-shadow:0 24px 50px -24px rgb(0 0 0/.65),0 0 0 1px rgb(0 0 0/.25)}
 .slip.r{--r:.5deg}
 .demo-slip{--r:0deg}
+.slip video{display:block;width:100%;height:auto}
 
 .total{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .total .sum{font:600 clamp(28px,6vw,40px)/1 var(--f-mono)}
@@ -129,7 +130,7 @@ h1{margin:0;font:600 clamp(24px,4.6vw,34px)/1.2 var(--f-mono);letter-spacing:-.0
     <span class="k">01 · Read</span>
     <h2>Run one command on the note.</h2>
     <p>Photos embedded in the note, or dropped into an inbox folder, are read by the AI service you choose: date, shop, category, amount, currency and how you paid.</p>
-    <div class="slip"><img src="f/review.jpg" alt="Review before entering: the Kaede Books receipt photo on the left; on the right one AI draft, two used books and a maple bookmark, 1,870 JPY, category 购物消费 / 图书文具, paid in cash, flagged Maybe already entered, with Expense, Refund and Transfer buttons below" width="2048" height="890" loading="lazy"></div>
+    <div class="slip"><img src="f/review.jpg" alt="Review before entering: the Kaede Books receipt on the left; on the right one AI draft, Kaede Books · two used books, bookmark, 购物消费 / 图书文具, 2026-11-15, cash, 1,870 JPY, with Discard draft, Later and Enter 1" width="1920" height="873" loading="lazy"></div>
   </section>
   <hr class="dash">
 
@@ -144,14 +145,14 @@ h1{margin:0;font:600 clamp(24px,4.6vw,34px)/1.2 var(--f-mono);letter-spacing:-.0
     <span class="k">03 · Enter</span>
     <h2>It lands in a plain Markdown table.</h2>
     <p>One table a month, in your vault, readable and editable without the plugin. The ledger view groups it by day, totals the month and shows where the money went.</p>
-    <div class="slip r"><img src="f/ledger.jpg" alt="Ledger for November 2026 grouped by day: Lunch at Café Mori 680 JPY, Kaede Books two used books and bookmark 1,870 JPY, Coffee beans 1,600 JPY, Train to Kamakura 1,840 JPY; beside it Spent in period 111,570 JPY and Where it went by category" width="2330" height="1320" loading="lazy"></div>
+    <div class="slip r"><img src="f/ledger.jpg" alt="Ledger for November 2026 grouped by day: Lunch at Café Mori 680 JPY, Kaede Books two used books and bookmark 1,870 JPY, Coffee beans 1,600 JPY, Train to Kamakura 1,840 JPY, Groceries for the week, Haircut; beside it Spent in period 14,630 JPY and Where it went by category" width="1920" height="939" loading="lazy"></div>
   </section>
   <hr class="dash">
 
   <section class="step">
     <span class="k">In the vault</span>
     <h2>From photo to ledger in one pass.</h2>
-    <div class="slip demo-slip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="f/ledger.jpg"><img src="demo.webp" alt="A note with a receipt photo: the AI drafts the line next to the receipt; after a check it is entered and appears in the month's ledger" width="960" height="600" loading="lazy"></picture></div>
+    <div class="slip demo-slip"><video class="vid" src="demo.mp4" poster="f/demo-still.jpg" autoplay muted loop playsinline preload="metadata" width="2200" height="1374" aria-label="A note with the Kaede Books receipt. Reading it opens Review before entering with one AI draft for 1,870 JPY; after Enter 1 the ledger for November shows the new line."></video></div>
   </section>
   <hr class="dash">
 
@@ -189,6 +190,7 @@ h1{margin:0;font:600 clamp(24px,4.6vw,34px)/1.2 var(--f-mono);letter-spacing:-.0
   });
 })();
 </script>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video.vid').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true})</script>
 <script data-goatcounter="https://rexxall.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

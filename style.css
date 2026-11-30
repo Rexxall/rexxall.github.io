@@ -53,7 +53,7 @@ h1 .dim{display:block;color:var(--dim);font-style:italic;font-weight:400}
 .pst .obj{position:absolute;width:var(--os,44cqmin);height:var(--os,44cqmin);right:var(--or,8cqmin);top:var(--ot,9cqmin);object-fit:contain;transform:rotate(var(--orot,0deg))}
 .pst .nm{position:absolute;left:7cqmin;bottom:15cqmin;right:7cqmin;font:var(--pfont);font-size:clamp(15px,11cqmin,52px);line-height:.98;letter-spacing:var(--ptrack,0);text-transform:var(--pcase,none);text-wrap:balance}
 .pst .ln{display:none}
-.pst .dl{position:absolute;left:7cqmin;bottom:6.5cqmin;font:400 clamp(11px,4.2cqmin,15px)/1 var(--mono);opacity:.78;font-variant-numeric:tabular-nums}
+.pst .dl{position:absolute;left:7cqmin;bottom:6.5cqmin;font:400 clamp(13px,4.2cqmin,15px)/1 var(--mono);opacity:.78;font-variant-numeric:tabular-nums}
 .pst .dl b{font-weight:600;opacity:1}
 /* name on top instead of bottom */
 .pst.up .nm{bottom:auto;top:7cqmin}
@@ -100,7 +100,7 @@ h1 .dim{display:block;color:var(--dim);font-style:italic;font-weight:400}
 .flap i{font:500 min(26cqmin,calc(80cqw / var(--n,2) - 4cqmin))/1 var(--mono);font-style:normal;flex:0 1 22cqmin;min-width:0;padding:3cqmin 0;text-align:center;background:#1b1b1b;border-radius:2cqmin;
   background-image:linear-gradient(transparent calc(50% - .5px),#000 calc(50% - .5px),#000 calc(50% + .5px),transparent calc(50% + .5px));color:#f4f4f0}
 .glyph{display:grid;place-items:center;font:italic 400 38cqmin/1 var(--display);opacity:.9}
-.p-bun .glyph{font:600 22cqmin/1 var(--mincho);font-style:normal;writing-mode:vertical-rl;width:30cqmin}
+.p-bun .glyph{font:600 22cqmin/1 var(--mincho);font-style:normal;writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;width:30cqmin}
 
 /* ---------- wall label ---------- */
 .label{position:relative;background:var(--paper);padding:22px 22px 54px;font-size:14.5px;line-height:1.55;box-shadow:var(--shade);border-radius:2px}
@@ -231,7 +231,6 @@ h1 .dim{display:block;color:var(--dim);font-style:italic;font-weight:400}
 @media (max-width:860px){
   .about{grid-template-columns:minmax(0,1fr)}
   .hang{grid-template-columns:minmax(0,1fr)}
-  .hang .label{order:-1}
   .wall{height:auto;aspect-ratio:4/3.4}
   .label{padding:16px 18px 18px}
   .label .who{font-size:28px}

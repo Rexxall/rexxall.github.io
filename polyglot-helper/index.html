@@ -76,7 +76,8 @@ img{display:block;max-width:100%;height:auto}
 .demo h2{margin:0;font:800 clamp(30px,3.8vw,56px)/1 var(--f-display);letter-spacing:-.02em;max-width:20ch}
 .demo h2 em{font-style:normal;color:var(--lemon)}
 .demo figure{margin:0;width:min(1100px,100%)}
-.demo img{width:100%;border-radius:10px;border:1px solid rgb(243 242 238/.18)}
+.demo video{display:block;height:auto}
+.demo img,.demo video{width:100%;border-radius:10px;border:1px solid rgb(243 242 238/.18)}
 .demo figcaption{margin-top:12px;color:rgb(243 242 238/.6);font-size:15px;max-width:56ch}
 
 .facts{list-style:none;margin:0;padding:clamp(48px,7vw,96px) var(--gut);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,44px)}
@@ -119,25 +120,25 @@ img{display:block;max-width:100%;height:auto}
   <li class="step">
     <div><span class="n">Look it up</span><h2>The card opens beside the word.</h2>
       <p>Select a word and choose <b>Quick word card</b>. You get the kana reading and meaning from Jisho, or from dictionaries for English, without leaving the note. <b>Add to word list</b> keeps it with the sentence it came from.</p></div>
-    <div class="plate"><img src="f/lookup.jpg" alt="Editing view of a Japanese diary paragraph. 帰り道 is selected and a card below shows 帰り道, かえりみち, the way back; the way home; return trip, with Add to word list and Full entry" loading="lazy" width="2380" height="650"></div>
+    <div class="plate"><img src="f/lookup.jpg" alt="Editing view of a Japanese diary paragraph. 帰り道 is selected and a card below shows 帰り道, かえりみち, the way back; the way home; return trip, with Add to word list and Full entry" loading="lazy" width="1572" height="704"></div>
   </li>
   <li class="step">
     <div><span class="n">Read it again</span><h2>Saved words stay underlined.</h2>
       <p>In reading view every word from your list is underlined, verbs in any form too: <span class="ja">並んで</span> for <span class="ja">並ぶ</span>, <span class="ja">食べた</span> for <span class="ja">食べる</span>. Point at one for its reading, meaning and the note you saved it from. No lookup, no network.</p></div>
-    <div class="plate"><img src="f/hover.jpg" alt="Reading view: 店長, 蔵書, 売り物, 匂い and あっという間 are underlined in red. Pointing at 蔵書 shows ぞうしょ, collection of books; (personal) library, saved from 2026-11-08" loading="lazy" width="1860" height="630"></div>
+    <div class="plate"><img src="f/hover.jpg" alt="Reading view: 店長, 蔵書, 並ん, 売り物, 匂い and あっという間 are underlined. Pointing at 蔵書 shows ぞうしょ, collection of books; (personal) library" loading="lazy" width="1572" height="339"></div>
   </li>
   <li class="step">
     <div><span class="n">Meet it again</span><h2>It comes back when it is due.</h2>
       <p>Words return on a schedule you can change, from one day to half a year. Review them in the side panel, or <b>send them to Anki</b> through AnkiConnect: new words become cards, changed ones update, nothing is duplicated.</p></div>
-    <div class="plate"><img src="f/learn.jpg" alt="The diary paragraph with underlined words next to the Polyglot Helper Learn panel: Today's review, 12 due, 3 English and 9 Japanese, Start review, and a Due today list with 売り物, あっという間, 蔵書 and 品切れ" loading="lazy" width="2250" height="1370"></div>
+    <div class="plate"><img src="f/learn.jpg" alt="The diary paragraph with underlined words next to the Polyglot Helper Learn panel: Today's review, 9 due, 2 English and 7 Japanese, Start review, and a Due today list with 店長, 蔵書 and 売り物" loading="lazy" width="1572" height="816"></div>
   </li>
 </ol>
 
 <section class="demo">
   <span class="k">In the vault</span>
   <h2>One word, from a rainy diary page to <em>review</em>.</h2>
-  <figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="f/hover.jpg"><img src="demo.webp" alt="An Ithaca diary page with a Japanese paragraph about Kaede Books. In editing view 蔵書 is selected, Quick word card is chosen from the command palette, and the card shows ぞうしょ, collection of books; (personal) library. After Add to word list, reading view underlines 蔵書, and pointing at it shows the reading and meaning, saved from that day's note." loading="lazy" width="960" height="600"></picture>
-    <figcaption>Recorded in the showcase vault. The diary, the shop and the words are made up.</figcaption></figure>
+  <figure><video class="vid" src="demo.mp4" poster="f/demo-still.jpg" autoplay muted loop playsinline preload="metadata" width="2204" height="1378" aria-label="A Japanese diary page about Kaede Books. In editing view 帰り道 is selected and the word card shows かえりみち, the way back; the way home; return trip. After Add to word list, reading view underlines 帰り道, and pointing at it shows the reading, the meaning and the note it was saved from."></video>
+    <figcaption>The diary, the shop and the words are made up.</figcaption></figure>
 </section>
 
 <ul class="facts">
@@ -204,6 +205,7 @@ img{display:block;max-width:100%;height:auto}
   place();
 })();
 </script>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video.vid').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true})</script>
 <script data-goatcounter="https://rexxall.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
