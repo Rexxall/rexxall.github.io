@@ -24,7 +24,7 @@
       notes: ["Reads your TaskNotes deadlines", "A countdown for each", "Whether you will make it"] },
     noesis: { media: { video: "assets/noesis/demo-wide.mp4", poster: "assets/noesis/poster-wide.jpg", w: 1760, h: 1100, max: 880, narrow: { video: "assets/noesis/demo-narrow.mp4", poster: "assets/noesis/poster-narrow.jpg", w: 960, h: 1200 } }, app: "https://rexxall.github.io/noesis-paper-companion/", repo: "noesis-paper-companion",
       notes: ["Paste an arXiv ID or drop a PDF, and you are reading page 1", "With your AI key, the concepts the paper assumes you know are underlined; press W for a plain-language rewrite in the margin", "Finish by saying what the paper did in your own words; the AI never writes it for you"] },
-    bunmyaku: { media: { src: "assets/bunmyaku-light.jpg", dark: "assets/bunmyaku-dark.jpg", w: 1600, h: 1000, wide: true, max: 880 }, app: "https://rexxall.github.io/bunmyaku-nihongo/", repo: "bunmyaku-nihongo",
+    bunmyaku: { media: { src: "assets/bunmyaku-light.jpg", dark: "assets/bunmyaku-dark.jpg", w: 2560, h: 1600, wide: true, max: 880 }, app: "https://rexxall.github.io/bunmyaku-nihongo/", repo: "bunmyaku-nihongo",
       notes: ["Any Japanese material, turned into a lesson pack", "Readings, vocabulary, grammar and listening in one desk", "Your material and keys are stored on your machine"] },
   };
   const REPO = {};
