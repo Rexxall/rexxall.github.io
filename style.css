@@ -309,3 +309,5 @@ h1 .dim{display:block;color:var(--dim);font-style:italic;font-weight:400}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#333}
   .pst a[href^="http"]::after{content:none}
 }
+/* touch: grow the hit area of small links to 44px without moving the layout */
+@media (pointer:coarse){.bar nav a,.guide .go{position:relative}.bar nav a::after,.guide .go::after{content:"";position:absolute;inset:-8px -6px}}
