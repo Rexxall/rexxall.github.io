@@ -79,17 +79,28 @@ def main():
             if old.get("latest"):
                 entry["latest"] = old["latest"]
         try:
-            n, page = 0, 1
+            n, page, feature = 0, 1, None
             while True:
                 batch = json.loads(get(f"https://api.github.com/repos/Rexxall/{repo}/releases?per_page=100&page={page}", 30))
                 n += sum(1 for r in batch if not r.get("draft"))
+                for r in batch:
+                    if feature is None and not r.get("draft"):
+                        h = headline(r.get("body"))
+                        if h:
+                            feature = {"tag": r.get("tag_name"), "date": (r.get("published_at") or "")[:10], "headline": h}
                 if len(batch) < 100:
                     break
                 page += 1
             entry["releases"] = n
+            if feature:
+                entry["feature"] = feature
+            elif old.get("feature"):
+                entry["feature"] = old["feature"]
         except Exception:
             if old.get("releases") is not None:
                 entry["releases"] = old["releases"]
+            if old.get("feature"):
+                entry["feature"] = old["feature"]
         plugins.append(entry)
 
     total = sum(p["downloads"] or 0 for p in plugins)
@@ -135,6 +146,19 @@ def main():
     with open(INDEX, "w") as f:
         f.write(html)
     print("total", total, "source ok" if src_ok else "source failed, kept last values")
+
+
+# the newest release's first headline: a bullet that opens with a bold sentence ("- **Learn to say it.** …").
+# Patch notes such as "- **Report a problem** and …" have no closing stop, so they are skipped.
+BOLD = re.compile(r"^\s*[-*]\s+\*\*(.+?)\*\*(.?)", re.M)
+
+
+def headline(body):
+    for m in BOLD.finditer(body or ""):
+        t, nxt = m.group(1).strip(), m.group(2)
+        if t.rstrip(":.").strip() and (t.endswith((".", ":")) or nxt in (".", ":")):
+            return t.rstrip(":.").strip()
+    return None
 
 
 if __name__ == "__main__":
