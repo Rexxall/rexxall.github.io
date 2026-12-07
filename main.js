@@ -95,6 +95,60 @@
   new ResizeObserver(() => requestAnimationFrame(layout)).observe(wall);
   layout();
 
+  /* ---------- room guide: every poster numbered, and read in one line before anyone taps ---------- */
+  const guide = document.getElementById("guide");
+  const APP = { noesis: "https://rexxall.github.io/noesis-paper-companion/", bunmyaku: "https://rexxall.github.io/bunmyaku-nihongo/" };
+  if (guide) {
+    guide.innerHTML = posters.map((p, i) => {
+      const id = p.dataset.id, no = String(i + 1);
+      const tag = document.createElement("span");
+      tag.className = "no"; tag.setAttribute("aria-hidden", "true"); tag.textContent = no;
+      p.querySelector("a").append(tag);
+      const nm = p.querySelector(".nm").textContent, ln = p.querySelector(".ln").textContent;
+      if (p.dataset.jaLn) p.querySelector(".ln").dataset.ja = p.dataset.jaLn;
+      const open = APP[id] ? ` <a class="go" href="${APP[id]}">Open<span aria-hidden="true"> ↗</span></a>` : "";
+      return `<li data-for="${id}"><a class="gi" href="#${id}"><span class="gno" aria-hidden="true">${no}</span><span class="gnm">${nm}</span><span class="gln" data-en="${ln.replace(/"/g, "&quot;")}" data-ja="${p.dataset.jaLn || ln}">${ln}</span></a>${open}</li>`;
+    }).join("");
+    // pointing at a guide line lights its poster, and the other way round
+    const pair = (id, on) => {
+      const p = wall.querySelector(`[data-id="${id}"]`), g = guide.querySelector(`[data-for="${id}"]`);
+      p && p.classList.toggle("lit", on); g && g.classList.toggle("lit", on);
+    };
+    const hover = (root, sel, key) => {
+      root.addEventListener("pointerover", e => { const t = e.target.closest(sel); t && pair(t.dataset[key], true); });
+      root.addEventListener("pointerout", e => { const t = e.target.closest(sel); t && pair(t.dataset[key], false); });
+    };
+    hover(guide, "li", "for"); hover(wall, ".pst", "id");
+  }
+
+  /* ---------- 日本語: the headline, the label and the guide, for readers in Japan ---------- */
+  const langLink = document.getElementById("lang");
+  const store = { get() { try { return localStorage.getItem("lang"); } catch (e) { return null; } }, set(v) { try { localStorage.setItem("lang", v); } catch (e) {} } };
+  function setLang(ja) {
+    document.documentElement.lang = ja ? "ja" : "en";
+    document.querySelectorAll("[data-ja]").forEach(el => {
+      if (el.dataset.en == null) el.dataset.en = el.textContent;
+      // "|" marks phrase boundaries (bunsetsu): each phrase stays whole when the line wraps
+      if (ja && el.dataset.ja.includes("|")) {
+        el.replaceChildren(...el.dataset.ja.split("|").map(t => Object.assign(document.createElement("span"), { className: "ph", textContent: t })));
+      } else el.textContent = ja ? el.dataset.ja : el.dataset.en;
+    });
+    if (langLink) {
+      langLink.textContent = ja ? "English" : "日本語";
+      langLink.lang = ja ? "en" : "ja";
+      langLink.hreflang = ja ? "en" : "ja";
+      langLink.href = ja ? "?lang=en" : "?lang=ja";
+    }
+  }
+  const q = new URLSearchParams(location.search).get("lang");
+  let ja = q ? q === "ja" : store.get() === "ja";
+  if (ja) setLang(true);
+  if (langLink) langLink.addEventListener("click", e => {
+    e.preventDefault();
+    ja = !ja; setLang(ja); store.set(ja ? "ja" : "en");
+    history.replaceState(history.state, "", location.pathname + (ja ? "?lang=ja" : "") + location.hash);
+  });
+
   /* ---------- fresh counts (same origin, tiny); baked numbers stay if this fails ---------- */
   const fmtN = n => n.toLocaleString("en-US");
   const plural = n => (n === 1 ? " download" : " downloads");
@@ -128,7 +182,7 @@
   const sheet = document.getElementById("sheet");
   const $ = id => document.getElementById(id);
   const fmt = iso => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-  let lastFocus = null;
+  let lastFocus = null, lastFocusOverride = null;
 
   // GoatCounter events: which poster was opened, which link inside it was followed. No per-person data.
   const track = (path, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
@@ -140,14 +194,14 @@
     if (!el || !info) return;
     if (current !== id || !sheet.open) track("open-" + id, "Opened " + id);
     current = id;
-    lastFocus = el.querySelector("a");
+    lastFocus = lastFocusOverride || el.querySelector("a"); lastFocusOverride = null;
     const clone = el.cloneNode(true);
     clone.removeAttribute("style");
     clone.querySelector("a").setAttribute("tabindex", "-1");
     clone.querySelector("a").removeAttribute("href");
     $("sheet-poster").replaceChildren(clone);
     $("sheet-name").textContent = el.querySelector(".nm").textContent;
-    $("sheet-line").textContent = el.querySelector(".ln").textContent;
+    $("sheet-line").textContent = document.documentElement.lang === "ja" && el.dataset.jaLn ? el.dataset.jaLn : el.querySelector(".ln").textContent;
     $("sheet-notes").innerHTML = info.notes.map(n => `<li>${n}</li>`).join("");
     const m = info.media, alt = el.querySelector(".nm").textContent + " in use";
     const narrow = m.narrow && matchMedia("(max-width: 600px)").matches ? m.narrow : null, vm = narrow || m;
@@ -237,6 +291,13 @@
     if (!INFO[id]) return;
     e.preventDefault();
     open(id, true);
+  });
+  if (guide) guide.addEventListener("click", e => {
+    const a = e.target.closest("a.gi");
+    if (!a) return;
+    e.preventDefault();
+    lastFocusOverride = a;
+    open(a.parentElement.dataset.for, true);
   });
   function fromHash() {
     const id = location.hash.slice(1);
