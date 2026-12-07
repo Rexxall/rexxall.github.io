@@ -6,16 +6,16 @@
 
   const INFO = {
     "video-summary": { page: "video-summary/", media: { video: "video-summary/demo.mp4", poster: "video-summary/demo-poster.jpg", w: 1920, h: 1200, inline: true }, install: true,
-      notes: ["Paste a YouTube or Bilibili link", "Key points with timestamps, and the frames worth keeping", "A note you can read, not a transcript"],
+      notes: ["Paste a YouTube or Bilibili link", "Key points with timestamps, and the frames worth keeping", "Click a time and the video plays beside the note"],
       extra: '<a href="https://chromewebstore.google.com/detail/video-summary-capture/jomhbnehfmgblkllekjeioancoocppjn">Chrome companion</a>' },
     "ai-assistant-suite": { media: { src: "assets/cabinet/aas.png?v=4", w: 1164, h: 860, max: 481 }, install: true,
       notes: ["Title, tags, folder and tidier text, proposed", "Cloud models or one on your own machine", "Nothing changes until you tick it"] },
     "git-note-history": { page: "git-note-history/", media: { src: "git-note-history/f/trail.jpg", w: 880, h: 493, max: 440 }, install: true,
-      notes: ["Every save is a commit", "Search any sentence you ever wrote", "Take back one passage, not the whole file"] },
+      notes: ["Reads the Git history you already keep, never commits", "Search any sentence you ever wrote", "Put one deleted passage back where it was"] },
     "ai-accounting": { page: "ai-accounting/", media: { src: "assets/cabinet/acc.jpg", w: 1120, h: 218, max: 509 }, install: true,
       notes: ["Photograph a receipt or import a bill", "Read, totalled and sorted", "Checked against the numbers before it lands"] },
     "polyglot-helper": { page: "polyglot-helper/", media: { src: "polyglot-helper/f/lookup.jpg", w: 1572, h: 704 }, install: true,
-      notes: ["Select a word, get its reading in place", "Japanese and English with the same gesture", "Kept in a review list inside your vault"] },
+      notes: ["Select a word, get its reading in place", "Picks the phrases in your own notes worth learning to say", "Kept in a review list inside your vault"] },
     "japan-work-secretary": { media: { src: "assets/cabinet/jws.png?v=2", w: 1192, h: 839, max: 481 }, install: true,
       notes: ["Log a shift in one line", "The week measured against the 28-hour limit", "Warned before you cross it"] },
     "pass-countdown": { media: { src: "assets/cabinet/pc.png?v=2", w: 1228, h: 823, max: 481 }, install: true,
@@ -216,7 +216,11 @@
   sheet.addEventListener("cancel", e => { e.preventDefault(); close(); });
   sheet.addEventListener("close", () => {
     $("sheet-shot").replaceChildren();
-    if (location.hash && INFO[location.hash.slice(1)]) history.pushState(null, "", location.pathname + location.search);
+    // step back over the entry open() pushed, so Back leaves the page instead of reopening the sheet
+    if (location.hash && INFO[location.hash.slice(1)]) {
+      if (history.state && history.state.sheet) history.back();
+      else history.replaceState(null, "", location.pathname + location.search);
+    }
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   });
   $("sheet-links").addEventListener("click", e => {
