@@ -128,7 +128,7 @@ h1 .dim{display:block;color:var(--dim);font-style:italic;font-weight:400}
 @media (hover:hover) and (pointer:fine){.guide .gi:hover .gnm,.guide .go:hover{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}}
 .label .tot{margin:0;font-size:13.5px;line-height:1.5;color:var(--dim)}
 .label .tot .num{font:600 13.5px/1 var(--mono);color:var(--ink)}
-.pst .no{position:absolute;right:6cqmin;bottom:6.5cqmin;font:500 clamp(10px,3.4cqmin,12px)/1 var(--mono);opacity:.6;font-variant-numeric:tabular-nums}
+.pst .no{position:absolute;right:6cqmin;bottom:6.5cqmin;font:500 clamp(10px,3.4cqmin,12px)/1 var(--mono);opacity:.78;font-variant-numeric:tabular-nums}
 .pst.lit{transform:translateY(-3px);box-shadow:0 1px 1px rgb(0 0 0/.08),0 20px 34px -18px rgb(0 0 0/.5)}
 .sheet-poster .pst .no{display:none}
 .bar nav .lang{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",var(--text);letter-spacing:.04em;text-transform:none}
