@@ -12,7 +12,7 @@ window.drawHeat = (heat, hcap, url) => {
     let html = "", lastMonth = "";
     for (let i = 0; i < cells.length; i += 7) {
       const first = cells.slice(i, i + 7).find(Boolean);
-      const m = first ? new Date(first[0] + "T00:00:00Z").toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" }) : "";
+      const m = first ? new Date(first[0] + "T00:00:00Z").toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" }).slice(0, 3) : "";
       html += `<em style="grid-column:${i / 7 + 1}">${m && m !== lastMonth && new Date(first[0]).getUTCDate() <= 7 ? m : ""}</em>`;
       if (first) lastMonth = m;
       for (let k = 0; k < 7; k++) {
