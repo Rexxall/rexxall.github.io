@@ -16,7 +16,9 @@ a:hover{text-decoration-color:currentColor}
 /* top bar */
 .top{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink3);padding-bottom:28px}
 .top a{text-decoration:none}
-.top .sig{font:italic 600 19px/1 Georgia,serif;color:var(--ink)}
+.top .sig{font:italic 600 19px/1 Georgia,serif;color:var(--ink);line-height:0}
+/* Rex mark (L2): two eyes and a mouth, dot-dash-dot; 1em square so it takes the old R.'s font-size */.rx{display:inline-block;width:1em;height:1em;vertical-align:middle;fill:currentColor}.rx .rx-a{fill:var(--mark-red,#c8291c)}.rx .rx-a{transform-box:fill-box;transform-origin:center;animation:rx-wink .4s .7s 1 ease-in-out}@keyframes rx-wink{0%,100%{transform:scale(1)}30%,52%{transform:scale(1.1,.12)}}@media (prefers-reduced-motion:reduce){.rx .rx-a{animation:none}}
+@media (prefers-color-scheme:dark){.rx{--mark-red:#e0483a}}
 .top .path{display:flex;gap:8px;align-items:center;min-width:0}
 .top .path img{width:20px;height:20px;border-radius:5px}
 .lang{margin-left:auto;display:inline-flex;background:var(--soft);border-radius:999px;padding:3px;box-shadow:0 0 0 1px var(--line)}

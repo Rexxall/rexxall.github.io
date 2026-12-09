@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Video Summary — Rex</title>
 <meta name="description" content="Video Summary for Obsidian: a long video in, one page of notes out, with the frames worth keeping and every point a click from its second.">
-<link rel="icon" href="../assets/x.svg">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=Oswald:wght@500;600&family=Jost:wght@400;500&family=Caveat:wght@500&display=swap">
@@ -125,6 +126,8 @@ a{color:inherit}
   .tag{opacity:1!important;transition:none!important}
   .fr img{transition:none}
 }
+/* Rex mark (L2): two eyes and a mouth, dot-dash-dot; 1em square so it takes the old R.'s font-size */.rx{display:inline-block;width:1em;height:1em;vertical-align:middle;fill:currentColor}.rx .rx-a{fill:var(--mark-red,#e0483a)}.rx .rx-a{transform-box:fill-box;transform-origin:center;animation:rx-wink .4s .7s 1 ease-in-out}@keyframes rx-wink{0%,100%{transform:scale(1)}30%,52%{transform:scale(1.1,.12)}}@media (prefers-reduced-motion:reduce){.rx .rx-a{animation:none}}
+.sheet .edge .edge-sig{display:inline-flex;align-items:center;gap:.4em;letter-spacing:0}.sheet .edge .rx{width:1.5em;height:1.5em;margin:-.25em 0}.sheet .edge .rx .rx-a{animation:none}
 </style>
 </head>
 <body>
@@ -159,7 +162,7 @@ const sec=t=>t>=3600?`${Math.floor(t/3600)}:${String(Math.floor(t%3600/60)).padS
 let h=`<section class="field" id="sheet">
  <div class="say"><h1>${D.h1[0]}<span>${D.h1[1]}</span></h1><p>${D.sub}</p><p class="k credit">Obsidian plugin</p></div>
  <div class="sheet" aria-label="Contact sheet of the video, three frames circled in red crayon">
-  <div class="edge"><span>VIDEO SUMMARY 5063</span><span>${D.sheet.length} FRAMES</span><span>▸ R.</span></div>
+  <div class="edge"><span>VIDEO SUMMARY 5063</span><span>${D.sheet.length} FRAMES</span><span class="edge-sig">▸ <svg class="rx" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.05 4C6.05 5.13 5.13 6.05 4 6.05C2.87 6.05 1.95 5.13 1.95 4C1.95 2.87 2.87 1.95 4 1.95C5.13 1.95 6.05 2.87 6.05 4Z"/><path d="M3.66 8.58C5.91 10.51 9.19 10.61 11.81 9.39C12.31 9.15 12.87 8.87 13.3 8.51C13.72 8.16 14.35 8.21 14.71 8.64C15.06 9.06 15.01 9.69 14.58 10.05C14.37 10.23 14.17 10.43 13.95 10.61C13.36 11.09 12.72 11.51 12.05 11.86C8.78 13.55 4.49 13.44 1.62 10.98C0.95 10.41 0.88 9.42 1.44 8.76C2.01 8.09 3 8.02 3.66 8.58Z"/><path class="rx-a" d="M13.95 4C13.95 5.08 13.08 5.95 12 5.95C10.92 5.95 10.05 5.08 10.05 4C10.05 2.92 10.92 2.05 12 2.05C13.08 2.05 13.95 2.92 13.95 4Z"/></svg></span></div>
   ${[0,1,2,3].map(r=>`<div class="strip">${D.sheet.slice(r*6,r*6+6).map((t,j)=>{const pi=pickSet.get(t);const n=r*6+j+1;
    return `<div class="fr${pi!==undefined?' pick':''}" style="--d:${pi!==undefined?(.5+pi*.55)+'s':'0s'}"><img src="${A}s${t}.jpg" alt="" loading="eager" width="320" height="180"><span class="no">${n}${n%2?'':'A'}</span>${pi!==undefined?`<svg class="loop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="${loop(t)}"/></svg>`:''}</div>`}).join('')}</div>`).join('')}
  </div>
@@ -176,7 +179,7 @@ ${D.picks.map((p,i)=>`<article class="pk"><div class="shot"><span class="tc">${p
  <li><b>The note lands</b><span>Summary, key points with times, the full transcript. Reprocessing replaces only its own blocks.</span></li></ol>
  <figure class="lite"><video class="vid" src="light.mp4" poster="light-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1920" height="1200" aria-label="On a YouTube video, Command Shift S hands the captions to the browser extension; in Obsidian the job runs without the backend, and the finished NASA note opens and scrolls."></video><figcaption><b>No backend for YouTube.</b> Press ⌘⇧S on a video with captions; the browser extension hands them straight to your summary model.</figcaption></figure>
  <p class="cost">Eight summaries, one of them 47 minutes long, cost about ¥0.4 with DeepSeek off-peak.</p></section>
-<footer class="foot"><a class="btn" href="https://community.obsidian.md/plugins/video-summary">Install in Obsidian</a><span class="k"><a href="https://github.com/Rexxall/obsidian-video-summary">Source on GitHub</a></span><a class="sig" href="../" aria-label="More by Rex" style="text-decoration:none;color:inherit">R.</a><p class="src">${D.src}</p></footer>`;
+<footer class="foot"><a class="btn" href="https://community.obsidian.md/plugins/video-summary">Install in Obsidian</a><span class="k"><a href="https://github.com/Rexxall/obsidian-video-summary">Source on GitHub</a></span><a class="sig" href="../" aria-label="More by Rex" style="text-decoration:none;color:inherit;line-height:0"><svg class="rx" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M97.4 81.5C92.2 98.2 73.6 107.3 55.9 101.8C38.1 96.4 27.9 78.3 33.1 61.6C38.2 44.9 56.8 35.8 74.6 41.3C92.4 46.8 102.6 64.8 97.4 81.5Z"/><path d="M56.8 147.1C96.2 173.3 149.5 176.3 193.7 161.6C200.6 159.3 212.3 155.2 218.2 151.2C223.2 147.7 230.1 149 233.6 154.1C237 159.1 235.8 166.1 230.7 169.5C227.1 172 223.8 175.1 220.3 177.6C212.2 183.4 203.6 188.5 194.6 192.8C144.5 216.7 78.1 217.4 30.9 185.9C20.1 178.7 17.2 164.3 24.4 153.5C31.5 142.8 46 139.9 56.8 147.1Z"/><path class="rx-a" d="M231.3 74.6C231.3 90.3 218.6 103 203 103C187.4 103 174.7 90.3 174.7 74.6C174.7 59 187.4 46.3 203 46.3C218.6 46.3 231.3 59 231.3 74.6Z"/></svg></a><p class="src">${D.src}</p></footer>`;
 document.getElementById('app').innerHTML=h;
 requestAnimationFrame(()=>setTimeout(()=>document.getElementById('sheet').classList.add('on'),250));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.35});

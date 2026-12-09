@@ -13,10 +13,11 @@
   --gut:max(16px,env(safe-area-inset-left,0px));
   --gutr:max(16px,env(safe-area-inset-right,0px));
   --ease:cubic-bezier(.22,1,.36,1);
+  --mark-red:#c8291c;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root{
-  --wall:#121212; --ink:#ecebe6; --dim:#9d9c95; --paper:#1d1d1c; --line:rgb(236 235 230/.14); --focus:#8ec5ff;
+  --wall:#121212; --ink:#ecebe6; --dim:#9d9c95; --paper:#1d1d1c; --line:rgb(236 235 230/.14); --focus:#8ec5ff; --mark-red:#e0483a;
   --shade:0 1px 1px rgb(0 0 0/.5),0 14px 30px -16px rgb(0 0 0/.9);
   color-scheme:dark}}
 
@@ -30,6 +31,7 @@ p,li,dd,td{text-wrap-style:pretty}
 a,button{touch-action:manipulation}
 .btn,.close,.bar nav a,.pst a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .sig{font:italic 600 22px/1 var(--display)}
+/* Rex mark (L2): two eyes and a mouth, dot-dash-dot; 1em square so it takes the old R.'s font-size */.rx{display:inline-block;width:1em;height:1em;vertical-align:middle;fill:currentColor}.rx .rx-a{fill:var(--mark-red,#c8291c)}.sig>.rx{display:block}.rx .rx-a{transform-box:fill-box;transform-origin:center;animation:rx-wink .4s .7s 1 ease-in-out}@keyframes rx-wink{0%,100%{transform:scale(1)}30%,52%{transform:scale(1.1,.12)}}@media (prefers-reduced-motion:reduce){.rx .rx-a{animation:none}}
 
 /* ---------- bar ---------- */
 .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;
