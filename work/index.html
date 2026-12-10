@@ -13,7 +13,11 @@
 <style>
 .who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:14px;color:var(--ink2)}
 .who .name{font-weight:700;color:var(--ink);letter-spacing:.02em}
-h1{margin-top:12px}
+.want{margin-top:14px;display:grid;gap:4px;font-size:14px}
+.want>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:baseline}
+.want dt{font-size:12px;font-weight:600;color:var(--ink3);letter-spacing:.04em}
+.want dd{color:var(--ink)}
+h1{margin-top:22px}
 .facts{list-style:none;padding:0;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
 .facts li{font-size:13.5px;background:var(--soft);border-radius:8px;padding:5px 10px}
 .stats{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
@@ -61,6 +65,11 @@ h1{margin-top:12px}
 
 <main>
 <div class="who"><span class="name">ABUDUHELILI ABUDUREHE MAN</span><span class="ja">アブドゥヘリリ　アブドゥレヘ　マン（Rex）</span><span class="zh">Rex</span></div>
+<dl class="want">
+ <div><dt><span class="ja">希望職種</span><span class="zh">希望职种</span></dt><dd><span class="ja">医薬品の安全性情報・メディカルライティング／臨床開発（CRA）／医療 IT・AI の導入支援</span><span class="zh">药品安全性信息、医学写作／临床开发（CRA）／医疗 IT 与 AI 导入支援</span></dd></div>
+ <div><dt><span class="ja">入社時期</span><span class="zh">入职时间</span></dt><dd><span class="ja">ご相談に応じます（2027 年 1 月以降）</span><span class="zh">可商量（2027 年 1 月以后）</span></dd></div>
+ <div><dt><span class="ja">就労資格</span><span class="zh">就业资格</span></dt><dd><span class="ja">内定後に「技術・人文知識・国際業務」へ変更予定（現在「留学」）</span><span class="zh">拿到内定后变更为“技术·人文知识·国际业务”（现在是留学）</span></dd></div>
+</dl>
 <h1><span class="ja"><span class="nw">身近な困りごとを見つけて、</span>使える道具に仕上げています。</span><span class="zh">发现身边的麻烦，<span class="nw">做成别人能用的工具。</span></span></h1>
 <p class="lead"><span class="ja">医学部を卒業し、いまは東京で日本語を学びながら、ノートアプリ Obsidian のプラグインを <b>8 本</b>公式の一覧に公開しています。<b>問題を見つける・要件を決める・画面を設計する・確かめる・公開する</b>までを自分で担当し、実装は AI コーディングツールに任せています。</span><span class="zh">医学本科毕业，现在在东京学日语，同时在笔记软件 Obsidian 的官方目录里公开了 <b>8 个插件</b>。<b>发现问题、定需求、设计界面、测试、发布</b>都由我负责，代码交给 AI 编程工具实现。</span></p>
 <ul class="facts">
