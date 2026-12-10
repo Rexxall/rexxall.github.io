@@ -66,6 +66,11 @@
 <h1><span class="ja">動画からノートを作る道具を、<span class="nw">1 年半</span><span class="nw">育ててきました。</span></span><span class="zh">一个从视频做笔记的工具，<span class="nw">我做了一年半。</span></span></h1>
 <p class="lead"><span class="ja">動画のリンクを入れると、要約と、話された時刻付きの要点が Obsidian のノートになります。まず下で試してから、どう育ててきたかをご覧ください。</span><span class="zh">放进一个视频链接，Obsidian 里就会出现一篇笔记：有摘要，每条要点都带着它被说出来的时间。可以先在下面试一下，再往下看它是怎么一步步做出来的。</span></p>
 
+<ol class="picks" aria-label="見どころ">
+ <li><time>11/01–02</time><p><span class="ja">七つのサイトで実際に失敗させて原文を集め、失敗を六種類に分ける。理由と次にできることを一つだけ出す</span><span class="zh">在七个网站上实际制造失败、收集原始报错，把失败分成六类，只给出原因和下一步能做的一件事</span></p><a href="#e-fail" aria-label="記録で見る / 在记录里看">→</a></li>
+ <li><time>10/25</time><p><span class="ja">使っている版とリポジトリのソースの食い違いを見つけ、3.2 万行を土台に後の変更を一つずつ戻す</span><span class="zh">发现在用的版本和仓库源码对不上，以 3.2 万行源码为底，把后来的改动一条条找回</span></p><a href="#e-src" aria-label="記録で見る / 在记录里看">→</a></li>
+ <li><time>11/11</time><p><span class="ja">字幕がある動画は、バックエンドを通さず利用者自身の AI に直接送る</span><span class="zh">有字幕的视频不经过后端，直接发给用户自己的 AI</span></p><a href="#e-sub" aria-label="記録で見る / 在记录里看">→</a></li>
+</ol>
 <form class="try" id="try" autocomplete="off">
  <label for="url" class="lbl"><span class="ja">動画のリンク（例：1 時間 50 分の英語の講義）</span><span class="zh">视频链接（例子：1 小时 50 分钟的英文讲座）</span></label>
  <div class="row"><input id="url" type="url" inputmode="url" value="https://www.youtube.com/watch?v=uUjJOMcNU9w" spellcheck="false"><button type="submit" class="go" id="go"><span class="ja">ノートを作る</span><span class="zh">生成笔记</span></button></div>
@@ -93,7 +98,7 @@
 </div>
 
 <div class="span" style="--cols:19" role="img" aria-label="2025/05–2026/11">
- <div class="months"><span style="grid-column:1">2025/05</span><span style="grid-column:9">2026/01</span><span style="grid-column:18">10</span></div>
+ <div class="months"><span style="grid-column:1">2025/05</span><span style="grid-column:9">2026/01</span><span style="grid-column:18">2026/10</span></div>
  <div class="bands">
   <a href="#p1" class="band" style="grid-column:1/4"><b>1</b><span class="ja">自分用の自動化</span><span class="zh">自用的自动化</span></a>
   <a href="#p2" class="band" style="grid-column:4/9"><b>2</b><span class="ja">プラグインにする</span><span class="zh">做成插件</span></a>
@@ -133,17 +138,17 @@
  </ol></section>
 
  <section id="p4"><h3><span>4</span><span class="ja">2026/10/25–30　公開する</span><span class="zh">2026/10/25–30　公开</span><small><span class="ja">人に使ってもらうために、ソースを一つにまとめ、公式の一覧に載せた</span><span class="zh">为了让别人用，把源码统一成一份，上了官方目录</span></small></h3><ol>
-  <li><time>10/25</time><span class="k f"><span class="ja">発見</span><span class="zh">发现</span></span><p><span class="ja">使っている版とリポジトリのソースが食い違っていた。3.2 万行のソースを土台に、後の変更を一つずつ戻す（2.5.0）</span><span class="zh">在用的版本和仓库源码对不上。以 3.2 万行的源码为底，把后来的改动逐个补回（2.5.0）</span></p><span class="ev"></span></li>
+  <li id="e-src"><time>10/25</time><span class="k f"><span class="ja">発見</span><span class="zh">发现</span></span><p><span class="ja">使っている版とリポジトリのソースが食い違っていた。3.2 万行のソースを土台に、後の変更を一つずつ戻す（2.5.0）</span><span class="zh">在用的版本和仓库源码对不上。以 3.2 万行的源码为底，把后来的改动逐个补回（2.5.0）</span></p><span class="ev"></span></li>
   <li><time>10/28</time><span class="k"><span class="ja">公開</span><span class="zh">发布</span></span><p><span class="ja">公開リポジトリを作り、最初のリリース 2.6.0</span><span class="zh">建公开仓库，第一个 release 2.6.0</span></p><a class="ev" href="https://github.com/Rexxall/obsidian-video-summary/releases/tag/2.6.0">2.6.0</a></li>
   <li><time>10/29</time><span class="k"><span class="ja">改善</span><span class="zh">改进</span></span><p><span class="ja">画面を英語に（中国語の利用者には中国語で）。初回設定のガイドを付ける</span><span class="zh">界面改成英文（中文用户显示中文），加首次设置引导</span></p><span class="ev"></span></li>
   <li class="mile"><time>10/30</time><span class="k"><span class="ja">公開</span><span class="zh">发布</span></span><p><span class="ja">Obsidian 公式のコミュニティ一覧に載る。その夜「まだ始めにくい」と感じ、処理先を一つ減らす</span><span class="zh">上了 Obsidian 官方社区目录。当晚觉得“还是难上手”，删掉一个后端</span></p><span class="ev"><span class="ja">日記</span><span class="zh">日记</span></span></li>
  </ol></section>
 
  <section id="p5"><h3><span>5</span><span class="ja">2026/11　初めての人が使えるように</span><span class="zh">2026/11　让新手能用</span><small><span class="ja">失敗の理由が分からない、始めるのが難しい。この二つを直した</span><span class="zh">失败了不知道为什么、开始用太难，改这两件事</span></small></h3><ol>
-  <li><time>11/01</time><span class="k f"><span class="ja">発見</span><span class="zh">发现</span></span><p><span class="ja">どのサイトで失敗しても同じエラーになる。七つのサイトで実際に失敗させ、原文を集める</span><span class="zh">不管哪个网站失败，报错都一样。在七个网站上真实地制造失败，收集原始报错</span><small><span class="ja">ブラウザの cookie は使わない。取得ツールは自動更新しない（再現できるように）</span><span class="zh">不读浏览器 cookie；下载工具不自动更新（保证能复现）</span></small></p><span class="ev"></span></li>
+  <li id="e-fail"><time>11/01</time><span class="k f"><span class="ja">発見</span><span class="zh">发现</span></span><p><span class="ja">どのサイトで失敗しても同じエラーになる。七つのサイトで実際に失敗させ、原文を集める</span><span class="zh">不管哪个网站失败，报错都一样。在七个网站上真实地制造失败，收集原始报错</span><small><span class="ja">ブラウザの cookie は使わない。取得ツールは自動更新しない（再現できるように）</span><span class="zh">不读浏览器 cookie；下载工具不自动更新（保证能复现）</span></small></p><span class="ev"></span></li>
   <li class="mile"><time>11/02</time><span class="k"><span class="ja">転換</span><span class="zh">转变</span></span><p><span class="ja">失敗を六種類に分け、理由と次にできることを一つだけ出す。やり直しても無駄なときは、ボタンを出さない</span><span class="zh">把失败分成六类，只给出原因和一个能做的下一步；重试也没用时，不显示重试按钮</span></p><a class="ev" href="https://github.com/Rexxall/obsidian-video-summary/commit/f326db2">f326db2</a></li>
   <li><time>11/09</time><span class="k f"><span class="ja">発見</span><span class="zh">发现</span></span><p><span class="ja">長い文章を貼ると、たくさんのノートに分かれてしまう</span><span class="zh">贴一段长文字，会被拆成很多篇笔记</span><small><span class="ja">気づいてから 7 分後に修正</span><span class="zh">发现后 7 分钟修好</span></small></p><a class="ev" href="https://github.com/Rexxall/obsidian-video-summary/commit/5980cde">5980cde</a></li>
-  <li class="mile"><time>11/11</time><span class="k"><span class="ja">転換</span><span class="zh">转变</span></span><p><span class="ja">字幕があれば、バックエンドを通さず、利用者自身の AI に直接送る</span><span class="zh">有字幕时不经过后端，直接发给用户自己的 AI</span><small><span class="ja">この軽量モードを一番の売りにし、n8n は上級者向けに回す</span><span class="zh">把这个轻量模式当作主打，n8n 留给进阶用户</span></small></p><a class="ev" href="https://github.com/Rexxall/obsidian-video-summary/commit/32dc9ff">32dc9ff</a></li>
+  <li class="mile" id="e-sub"><time>11/11</time><span class="k"><span class="ja">転換</span><span class="zh">转变</span></span><p><span class="ja">字幕があれば、バックエンドを通さず、利用者自身の AI に直接送る</span><span class="zh">有字幕时不经过后端，直接发给用户自己的 AI</span><small><span class="ja">この軽量モードを一番の売りにし、n8n は上級者向けに回す</span><span class="zh">把这个轻量模式当作主打，n8n 留给进阶用户</span></small></p><a class="ev" href="https://github.com/Rexxall/obsidian-video-summary/commit/32dc9ff">32dc9ff</a></li>
   <li><time>11/12</time><span class="k f"><span class="ja">発見</span><span class="zh">发现</span></span><p><span class="ja">ノートが重くなり、原因を一つずつ切り分ける。主な原因は別の場所だったが、このプラグインの描き直しも見つけて直す</span><span class="zh">笔记变卡，逐个排查原因。主要原因在别处，但也找到并修好了这个插件的重绘问题</span><small><span class="ja">サイドバーの描き直し 9.5 ms → 4.7 ms</span><span class="zh">侧栏重绘 9.5 ms → 4.7 ms</span></small></p><a class="ev" href="https://github.com/Rexxall/obsidian-video-summary/commit/470f051">470f051</a></li>
   <li><time>11/12</time><span class="k"><span class="ja">判断</span><span class="zh">判断</span></span><p><span class="ja">一日に 4 回公開したあと、小さな更新はためてから出すことにする</span><span class="zh">一天发了 4 次之后，决定小改动攒够了再发</span></p><span class="ev"></span></li>
   <li><time>11/13</time><span class="k f"><span class="ja">発見</span><span class="zh">发现</span></span><p><span class="ja">モデルを変えるとノートが短くなる。分量を動画の長さに合わせる</span><span class="zh">换了模型笔记就变短，改成篇幅跟视频长度走</span></p><a class="ev" href="https://github.com/Rexxall/obsidian-video-summary/commit/75d3aa6">75d3aa6</a></li>

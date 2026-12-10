@@ -17,5 +17,6 @@ if(log){
   b.innerHTML=`<span class="ja">＋ 小さな積み重ね ${n} 件</span><span class="zh">＋ 其余 ${n} 条小积累</span>`;
   b.addEventListener('click',()=>s.classList.add('open'));s.appendChild(b)});
  setMode('brief');
+ document.querySelectorAll('.picks a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const li=document.getElementById(a.getAttribute('href').slice(1));if(li&&!li.classList.contains('mile'))li.closest('section')?.classList.add('open')}));
 }
 })();

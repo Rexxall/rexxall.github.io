@@ -99,3 +99,12 @@ h2+p.sub{margin-top:6px;color:var(--ink2);font-size:15px;max-width:42em}
 @media print{.lang,.mode,.more-btn{display:none!important}.log.brief li{display:grid!important}body{max-width:none}}
 .log.brief section.open li:not(.mile){display:grid}
 .log.brief section.open .more-btn{display:none}
+.picks{list-style:none;padding:0;margin-top:24px;border-top:2px solid var(--ink)}
+.picks li{display:grid;grid-template-columns:84px minmax(0,1fr) 28px;gap:0 16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.picks time{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.picks p{font-size:15px;line-height:1.65}
+.picks a{justify-self:end;color:var(--acc);text-decoration:none;font-weight:600;padding:2px 4px;border-radius:5px}
+.picks a:hover{background:var(--acc-soft)}
+.picks a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.log li:target{box-shadow:inset 3px 0 0 var(--acc)}
+@media (max-width:760px){.picks li{grid-template-columns:minmax(0,1fr) 28px;gap:2px 10px}.picks time{grid-column:1}.picks p{grid-column:1}.picks a{grid-column:2;grid-row:1/3;align-self:center}}
