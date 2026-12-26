@@ -304,6 +304,38 @@
     if (INFO[id]) open(id, false); else close();
   }
   addEventListener("popstate", fromHash);
+  /* ---------- the galaxy in About: nothing is fetched until it is nearly on screen ---------- */
+  const sky = document.getElementById("sky");
+  if (sky && "IntersectionObserver" in window) {
+    const view = sky.querySelector(".sky-view"), img = view.querySelector("img"), btn = view.querySelector(".sky-btn");
+    const small = matchMedia("(max-width: 700px)").matches, dir = "assets/galaxy/";
+    // a still for readers who asked for less motion or less data
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+    let v = null, paused = false;
+    const near = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      near.disconnect();
+      img.src = small ? img.dataset.small : img.dataset.src;
+    }, { rootMargin: "300px 0px" });
+    near.observe(view);
+    const play = () => v.play().catch(() => { paused = true; label(); });
+    const label = () => { btn.classList.toggle("off", paused); btn.setAttribute("aria-label", paused ? "Play the animation" : "Pause the animation"); };
+    if (!still) new IntersectionObserver(es => {
+      const on = es[es.length - 1].isIntersecting;
+      if (on && !v) {
+        v = document.createElement("video");
+        Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "auto" });
+        v.setAttribute("aria-hidden", "true");
+        v.innerHTML = small ? `<source src="${dir}loop-small.mp4" type="video/mp4">`
+          : `<source src="${dir}loop-av1.mp4" type='video/mp4; codecs="av01.0.12M.10"'><source src="${dir}loop.mp4" type="video/mp4">`;
+        v.addEventListener("playing", () => { v.classList.add("on"); btn.hidden = false; }, { once: true });
+        img.after(v);
+      }
+      if (v && !paused) on ? play() : v.pause();
+    }, { threshold: .15 }).observe(view);
+    btn.addEventListener("click", () => { paused = !paused; paused ? v.pause() : play(); label(); });
+  }
+
   window.drawHeat && drawHeat(document.getElementById("heat"), document.getElementById("heat-cap"), "data/activity.json");
   if (location.hash) {
     Promise.race([ready, new Promise(r => setTimeout(r, 800))]).then(fromHash);
