@@ -14,6 +14,7 @@
 .who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:14px;color:var(--ink2)}
 .who .name{font-weight:700;color:var(--ink);letter-spacing:.02em}
 .want{margin-top:14px;display:grid;gap:4px;font-size:14px}
+.want.more{margin-top:4px}
 .want>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:baseline}
 .want dt{font-size:12px;font-weight:600;color:var(--ink3);letter-spacing:.04em}
 .want dd{color:var(--ink)}
@@ -25,7 +26,8 @@ h1{margin-top:22px}
 .stats>div+div{padding-left:18px;border-left:1px solid var(--line)}
 .stats .v{font-size:34px;line-height:1.1}
 .stats .k{font-size:13px;color:var(--ink2);margin-top:4px}
-.cases{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+h2.first{margin-top:32px}
+.cases{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .case{display:flex;flex-direction:column;text-decoration:none;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s cubic-bezier(.2,.8,.2,1)}
 .case:hover{box-shadow:0 0 0 1px var(--ink3)}
 .case .shot{position:relative;display:block}
@@ -52,8 +54,11 @@ h1{margin-top:22px}
 .contact{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:var(--ink2);align-items:baseline}
 .contact b{color:var(--ink)}
 .contact .mail{font-family:var(--mono);color:var(--ink);user-select:all}
-@media (max-width:760px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--line);padding:12px 0}.tbl td{border:0;padding:0}.tbl td:nth-child(2){grid-column:1/-1;grid-row:2;color:var(--ink2);font-size:14px;margin-top:2px}.cases{grid-template-columns:1fr}.stats .v{font-size:28px}.tbl .hide{display:none}.bg{grid-template-columns:1fr;gap:2px}.bg dd{margin-bottom:10px}}
+@media (max-width:760px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--line);padding:12px 0}.tbl td{border:0;padding:0}.tbl td:nth-child(2){grid-column:1/-1;grid-row:2;color:var(--ink2);font-size:14px;margin-top:2px}.cases{grid-template-columns:1fr}main{display:flex;flex-direction:column}main>:is(.want.more,.facts){order:1}main>.facts~:is(.stats,h2:not(.first),.tbl,.foot,.bg,.contact){order:2}.want.more{margin-top:28px}.sub.first{display:none}.stats .v{font-size:28px}.tbl .hide{display:none}.bg{grid-template-columns:1fr;gap:2px}.bg dd{margin-bottom:10px}}
 @media (prefers-reduced-motion:reduce){.case{transition:none}}
+.case.vs .t img{view-transition-name:icon-vs}
+.case.aa .t img{view-transition-name:icon-aa}
+.case.aa>img{view-transition-name:shot-aa}
 </style>
 </head>
 <body>
@@ -67,6 +72,8 @@ h1{margin-top:22px}
 <div class="who"><span class="name">ABUDUHELILI ABUDUREHE MAN</span><span class="ja">アブドゥヘリリ　アブドゥレヘ　マン（Rex）</span><span class="zh">Rex</span></div>
 <dl class="want">
  <div><dt><span class="ja">希望職種</span><span class="zh">希望职种</span></dt><dd><span class="ja">医薬品の安全性情報・メディカルライティング／臨床開発（CRA）／医療 IT・AI の導入支援</span><span class="zh">药品安全性信息、医学写作／临床开发（CRA）／医疗 IT 与 AI 导入支援</span></dd></div>
+</dl>
+<dl class="want more">
  <div><dt><span class="ja">入社時期</span><span class="zh">入职时间</span></dt><dd><span class="ja">ご相談に応じます（2027 年 1 月以降）</span><span class="zh">可商量（2027 年 1 月以后）</span></dd></div>
  <div><dt><span class="ja">就労資格</span><span class="zh">就业资格</span></dt><dd><span class="ja">内定後に「技術・人文知識・国際業務」へ変更予定（現在「留学」）</span><span class="zh">拿到内定后变更为“技术·人文知识·国际业务”（现在是留学）</span></dd></div>
 </dl>
@@ -78,14 +85,8 @@ h1{margin-top:22px}
  <li><span class="ja">英語 TOEIC 965</span><span class="zh">英语 TOEIC 965</span></li>
 </ul>
 
-<div class="stats">
- <div><div class="v num">8</div><div class="k"><span class="ja">公式一覧に公開したプラグイン</span><span class="zh">个插件上了官方目录</span></div></div>
- <div><div class="v num">895</div><div class="k"><span class="ja">累計ダウンロード（更新を含む）</span><span class="zh">次累计下载（含更新）</span></div></div>
- <div><div class="v num">111</div><div class="k"><span class="ja">回の公開（GitHub リリース）</span><span class="zh">次发布（GitHub release）</span></div></div>
-</div>
-
-<h2><span class="ja">二つの事例</span><span class="zh">两个案例</span></h2>
-<p class="sub"><span class="ja">どんな問題を見つけ、何を判断し、何を作り、どうなったか。</span><span class="zh">发现了什么问题，怎么判断，做了什么，结果如何。</span></p>
+<h2 class="first"><span class="ja">二つの事例</span><span class="zh">两个案例</span></h2>
+<p class="sub first"><span class="ja">どんな問題を見つけ、何を判断し、何を作り、どうなったか。</span><span class="zh">发现了什么问题，怎么判断，做了什么，结果如何。</span></p>
 <div class="cases">
  <a class="case vs" href="video-summary/">
   <span class="shot"><img src="../video-summary/demo-poster.jpg" width="1920" height="1200" alt=""><span class="cap"><span class="ja">プラグインが作ったノート</span><span class="zh">插件生成的笔记</span></span></span>
@@ -99,6 +100,12 @@ h1{margin-top:22px}
   <p><span class="ja">レシートや明細から多通貨の家計簿を作る。AI は下書きだけ、記帳は人が確認してから。</span><span class="zh">用小票和账单记多币种的账。AI 只起草，人核对后才写进账本。</span></p>
   <span class="m"><span><span class="num">117</span> <span class="ja">ダウンロード · 11 回公開</span><span class="zh">次下载 · 11 次发布</span></span><span><span class="ja">事例を読む →</span><span class="zh">看案例 →</span></span></span></span>
  </a>
+</div>
+
+<div class="stats">
+ <div><div class="v num">8</div><div class="k"><span class="ja">公式一覧に公開したプラグイン</span><span class="zh">个插件上了官方目录</span></div></div>
+ <div><div class="v num">895</div><div class="k"><span class="ja">累計ダウンロード（更新を含む）</span><span class="zh">次累计下载（含更新）</span></div></div>
+ <div><div class="v num">111</div><div class="k"><span class="ja">回の公開（GitHub リリース）</span><span class="zh">次发布（GitHub release）</span></div></div>
 </div>
 
 <h2><span class="ja">ほかの 6 本</span><span class="zh">其他 6 个</span></h2>
