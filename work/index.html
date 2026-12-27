@@ -9,128 +9,167 @@
 <meta name="title-zh" content="作品集 · ABUDUHELILI ABUDUREHE MAN（Rex）">
 <meta name="description" content="医学部出身。身近な困りごとを見つけて、Obsidian のプラグインとして公開まで仕上げた 8 本の記録。">
 <link rel="icon" href="../assets/icons/video-summary-light.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,11..96,500&text=0123456789%3A&display=swap">
 <link rel="stylesheet" href="work.css">
 <style>
-.who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:14px;color:var(--ink2)}
-.who .name{font-weight:700;color:var(--ink);letter-spacing:.02em}
-.want{margin-top:14px;display:grid;gap:4px;font-size:14px}
-.want.more{margin-top:4px}
-.want>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:baseline}
-.want dt{font-size:12px;font-weight:600;color:var(--ink3);letter-spacing:.04em}
-.want dd{color:var(--ink)}
-h1{margin-top:22px}
-.facts{list-style:none;padding:0;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
-.facts li{font-size:13.5px;background:var(--soft);border-radius:8px;padding:5px 10px}
-.stats{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
-.stats>div{padding:14px 18px 0 0}
-.stats>div+div{padding-left:18px;border-left:1px solid var(--line)}
-.stats .v{font-size:34px;line-height:1.1}
-.stats .k{font-size:13px;color:var(--ink2);margin-top:4px}
-h2.first{margin-top:32px}
-.cases{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.case{display:flex;flex-direction:column;text-decoration:none;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s cubic-bezier(.2,.8,.2,1)}
-.case:hover{box-shadow:0 0 0 1px var(--ink3)}
-.case .shot{position:relative;display:block}
-.case .cap{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:600;color:#fff;background:rgba(0,0,0,.72);padding:5px 8px;border-radius:6px;line-height:1.3}
-.case:active{transform:scale(.99)}
-.case:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.case img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
-.case .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.case .t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
-.case .t img{width:22px;height:22px;border:0;border-radius:5px;aspect-ratio:auto}
-.case p{font-size:15px;line-height:1.65}
-.case .m{margin-top:auto;padding-top:8px;font-size:13px;color:var(--ink2);display:flex;justify-content:space-between;gap:12px}
-.case .m>span:last-child{color:var(--acc);font-weight:600}
-.tbl{margin-top:16px;width:100%;border-collapse:collapse;font-size:14.5px}
-.tbl th{font-size:12px;font-weight:600;color:var(--ink3);text-align:left;padding:0 12px 8px 0;border-bottom:2px solid var(--ink)}
-.tbl td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:baseline;line-height:1.6}
-.tbl td:first-child{white-space:nowrap;font-weight:600}
-.tbl td:first-child img{width:18px;height:18px;border-radius:4px;vertical-align:-3px;margin-right:8px}
-.tbl .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:0}
-.tbl th.n{text-align:right;padding-right:0}
-.tbl a{text-decoration-color:var(--line)}
-.bg{margin-top:20px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 20px;font-size:15px}
-.bg dt{font-size:13px;color:var(--ink3);font-weight:600;padding-top:2px}
-.contact{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:var(--ink2);align-items:baseline}
-.contact b{color:var(--ink)}
-.contact .mail{font-family:var(--mono);color:var(--ink);user-select:all}
-@media (max-width:760px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--line);padding:12px 0}.tbl td{border:0;padding:0}.tbl td:nth-child(2){grid-column:1/-1;grid-row:2;color:var(--ink2);font-size:14px;margin-top:2px}.cases{grid-template-columns:1fr}main{display:flex;flex-direction:column}main>:is(.want.more,.facts){order:1}main>.facts~:is(.stats,h2:not(.first),.tbl,.foot,.bg,.contact){order:2}.want.more{margin-top:28px}.sub.first{display:none}.stats .v{font-size:28px}.tbl .hide{display:none}.bg{grid-template-columns:1fr;gap:2px}.bg dd{margin-bottom:10px}}
-@media (prefers-reduced-motion:reduce){.case{transition:none}}
-.case.vs .t img{view-transition-name:icon-vs}
-.case.aa .t img{view-transition-name:icon-aa}
-.case.aa>img{view-transition-name:shot-aa}
+body{max-width:none;padding:0;overflow-x:clip;font-size:17px;line-height:1.7}
+.wrap{width:min(1240px,100% - 2*var(--g));margin-inline:auto}
+:root{--g:clamp(24px,5vw,72px);--w:min(49vw,712px);--stage:#f5f5f7;--card:#f5f5f7;--sh:0 40px 80px -24px rgb(20 20 35/.38),0 10px 24px -8px rgb(20 20 35/.18)}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--stage:#0d0d0f;--card:#161618;--sh:0 0 0 1px rgb(255 255 255/.1),0 40px 80px -20px #000}}
+:root[data-lang=zh]{--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+:root[data-lang=zh] :is(h1,h2,h3){font-feature-settings:"palt","halt"}
+.top{padding:22px 0;gap:14px;font-size:14px}
+.top .sig{font-size:24px}
+.top nav{margin-left:auto;display:flex;gap:26px}.top nav a{color:var(--ink2);padding:6px 0}.top nav a:hover{color:var(--ink)}
+.top .lang{margin-left:12px}
+h1,h2{font-weight:600;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,4.3vw,62px);line-height:1.22;max-width:none}
+h2{font-size:clamp(30px,3.5vw,50px);line-height:1.26}
+:root:not([data-lang=zh]) :is(h1,h2){letter-spacing:-.045em;font-feature-settings:"palt"}
+.go{display:inline-flex;align-items:center;gap:6px;margin-top:26px;font-weight:600;text-decoration:none;color:var(--acc);min-height:44px}
+.go svg{width:9px;height:14px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}.go:hover svg{transform:translateX(4px)}
+a:focus-visible,button:focus-visible,.rail:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+::selection{background:#c9d0ff;color:#111}
+/* 1: the person, and one receipt */
+.hero{background:var(--stage);padding-bottom:clamp(72px,9vw,128px);overflow:clip}
+.hero .wrap.in{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);align-items:center;gap:40px;min-height:min(640px,calc(100svh - 84px))}
+.name{font-size:16px;font-weight:600;line-height:1.5;margin-bottom:22px}
+.name small{display:block;font-size:14px;font-weight:400;color:var(--ink2)}
+.me{margin-top:26px;color:var(--ink2);max-width:27em}
+.me b{color:var(--ink);font-weight:600}
+.scene{position:relative;height:calc(var(--w)*.64)}
+.win{position:absolute;display:block;width:var(--w);border-radius:calc(var(--w)*.022);overflow:hidden;box-shadow:var(--sh);background:#101012}
+.win img{display:block;width:100%;height:auto}
+.hero .win{right:0;top:50%;translate:0 -50%}
+.slip{position:absolute;left:calc(100% - var(--w) - 42px);top:50%;width:calc(var(--w)*.4);translate:0 -51%;rotate:-5deg;font-size:calc(var(--w)*.0176);line-height:2;filter:drop-shadow(0 26px 30px rgb(15 15 30/.42)) drop-shadow(0 3px 5px rgb(15 15 30/.2))}
+.paper{padding:2.3em 1.9em 3em;background:#fff;color:#1b1b1d;font-variant-numeric:tabular-nums;-webkit-mask:conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 0/10px 100%;mask:conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 0/10px 100%}
+.slip strong{display:block;text-align:center;font-size:1.65em;line-height:1.3}
+.slip em{display:block;font-style:normal;text-align:center;font-size:.86em;line-height:1.6;color:#66666c;margin:.4em 0 1.1em}
+.slip p{display:flex;justify-content:space-between;gap:12px}
+.slip .sm{font-size:.86em;color:#55555c}
+.slip .r{border-top:1.5px solid #1b1b1d;margin-top:10px;padding-top:8px}
+.slip .tot{font-size:1.8em;font-weight:700;line-height:1.5}
+.cap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 48px;align-items:start;padding-top:12px}.cap .me{margin-top:8px}.cap .go{margin-top:14px}
+/* 2: chapters */
+.ch{padding:clamp(80px,11vw,168px) 0;overflow:clip}
+.ch .in{display:grid;align-items:center;gap:40px}
+.ch p{margin-top:20px;color:var(--ink2);max-width:27em}
+.note .in{grid-template-columns:minmax(0,59fr) minmax(0,41fr)}
+.note .txt{padding-left:24px}
+.note .scene{height:calc(var(--w)*.5)}
+.note .win{right:0;top:0}
+.stamp{position:absolute;right:28px;bottom:-.12em;font:italic 500 calc(var(--w)*.2)/1 "Bodoni Moda",Didot,"Times New Roman",serif;color:#e5422f;letter-spacing:-.045em;font-variant-numeric:lining-nums}
+/* 3: the other six */
+.six{padding-bottom:clamp(80px,11vw,160px)}
+.six .hd{display:flex;align-items:end;justify-content:space-between;gap:24px}
+.arr{display:flex;gap:10px}.arr button{width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:opacity .2s,transform .15s}
+.arr button:active{transform:scale(.94)}.arr button:disabled{opacity:.35;cursor:default}.arr svg{width:9px;height:15px}.arr .p svg{transform:scaleX(-1)}
+.rail{list-style:none;display:flex;gap:20px;margin-top:40px;padding:0 max(var(--g),(100% - 1240px)/2) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--g),(100% - 1240px)/2);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail li{flex:none;width:min(400px,82vw);height:470px;border-radius:28px;overflow:hidden;position:relative;background:var(--b,var(--card));color:var(--f,var(--ink));scroll-snap-align:start}
+.rail a{position:absolute;inset:0;padding:30px 30px 0;text-decoration:none;display:flex;flex-direction:column}
+.rail a:focus-visible{outline-offset:-6px;border-radius:24px}
+.rail h3{font-size:25px;line-height:1.38;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.rail .nm{margin-top:10px;font-size:14px;display:flex;flex-wrap:wrap;gap:0 10px}.rail .nm>*{white-space:nowrap}
+.rail .pic{height:auto;position:absolute;left:30px;bottom:-24px;width:480px;border-radius:16px;box-shadow:0 24px 50px -16px rgb(0 0 0/.5);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.rail .pic.fit{width:calc(100% - 60px);bottom:32px}
+@media (hover:hover){.rail a:hover .pic{transform:translateY(-8px)}}
+/* 4: facts */
+.about{background:var(--stage);padding:clamp(80px,10vw,150px) 0 72px}
+.about dl{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 48px}
+.about dt{font-size:14px;color:var(--ink2)}.about dd{font-size:19px;line-height:1.6;font-weight:600;margin-top:4px}
+.about dd small{display:block;font-size:15px;font-weight:400;color:var(--ink2);margin-top:4px}
+.end{margin-top:96px;display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 32px}
+.end .mail{font-size:clamp(19px,2.4vw,30px);font-weight:600;letter-spacing:-.02em;user-select:all;margin-right:auto;overflow-wrap:anywhere}
+.end a{padding:8px 0;font-size:15px}
+.src{margin-top:36px;font-size:13px;color:var(--ink2)}
+.case-aa .win img{view-transition-name:shot-aa}
+@media (prefers-reduced-motion:no-preference){
+.slip{animation:put .9s .15s cubic-bezier(.2,.9,.25,1) backwards}
+@keyframes put{from{transform:translate(-24px,-34px) rotate(-5deg)}}
+@supports (animation-timeline:view()){.stamp{animation:run linear both;animation-timeline:view();animation-range:cover}@keyframes run{from{transform:translateX(40px)}to{transform:translateX(-40px)}}}}
+@media (max-width:900px){
+.hero .wrap.in,.note .in{grid-template-columns:minmax(0,1fr);gap:36px;min-height:0}
+.hero .in{padding-top:16px}
+.top nav{display:none}.top .lang{margin-left:auto}
+.name{margin-bottom:16px}.me{margin-top:18px;font-size:16px}
+.hero .scene{height:310px}.hero{--w:600px}.hero .win{left:auto;right:calc(-1*var(--g));border-radius:14px 0 0 14px}
+.slip{left:max(0px,calc(100% + var(--g) - 620px));width:224px;font-size:10.4px;translate:0 -50%;rotate:-4deg}
+.cap{grid-template-columns:minmax(0,1fr);padding-top:36px}.cap .me{margin-top:14px}
+.note{--w:560px}.note .txt{order:-1;padding:0}.note .scene{height:270px}.note .win{right:auto;left:0}.stamp{right:10px;font-size:80px}
+.arr{display:none}.rail{gap:14px;margin-top:28px}.rail li{height:450px;border-radius:24px}.rail a{padding:24px 24px 0}.rail h3{font-size:22px}.rail .pic{height:auto;left:24px;width:430px}.rail .pic.fit{width:calc(100% - 48px);bottom:28px}
+.about dl{grid-template-columns:1fr;gap:26px;margin-top:32px}.end{margin-top:64px}}
+@media (min-width:561px) and (max-width:900px){.about dl{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header class="top">
+<main>
+<div class="hero case-aa">
+<header class="top wrap">
  <a class="sig" href="../" aria-label="Rex"><svg class="rx" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M97.4 81.5C92.2 98.2 73.6 107.3 55.9 101.8C38.1 96.4 27.9 78.3 33.1 61.6C38.2 44.9 56.8 35.8 74.6 41.3C92.4 46.8 102.6 64.8 97.4 81.5Z"/><path d="M56.8 147.1C96.2 173.3 149.5 176.3 193.7 161.6C200.6 159.3 212.3 155.2 218.2 151.2C223.2 147.7 230.1 149 233.6 154.1C237 159.1 235.8 166.1 230.7 169.5C227.1 172 223.8 175.1 220.3 177.6C212.2 183.4 203.6 188.5 194.6 192.8C144.5 216.7 78.1 217.4 30.9 185.9C20.1 178.7 17.2 164.3 24.4 153.5C31.5 142.8 46 139.9 56.8 147.1Z"/><path class="rx-a" d="M231.3 74.6C231.3 90.3 218.6 103 203 103C187.4 103 174.7 90.3 174.7 74.6C174.7 59 187.4 46.3 203 46.3C218.6 46.3 231.3 59 231.3 74.6Z"/></svg></a>
- <span class="path"><a href="../">rexxall.github.io</a><span>/</span><span><span class="ja">作品集</span><span class="zh">作品集</span></span></span>
+ <nav><a href="#works"><span class="ja">作品</span><span class="zh">作品</span></a><a href="#about"><span class="ja">経歴</span><span class="zh">背景</span></a><a href="#contact"><span class="ja">連絡先</span><span class="zh">联系</span></a></nav>
  <span class="lang" role="group" aria-label="言語 / 语言"><button type="button" data-l="ja" aria-pressed="true">日本語</button><button type="button" data-l="zh" aria-pressed="false">中文</button></span>
 </header>
-
-<main>
-<div class="who"><span class="name">ABUDUHELILI ABUDUREHE MAN</span><span class="ja">アブドゥヘリリ　アブドゥレヘ　マン（Rex）</span><span class="zh">Rex</span></div>
-<dl class="want">
- <div><dt><span class="ja">希望職種</span><span class="zh">希望职种</span></dt><dd><span class="ja">医薬品の安全性情報・メディカルライティング／臨床開発（CRA）／医療 IT・AI の導入支援</span><span class="zh">药品安全性信息、医学写作／临床开发（CRA）／医疗 IT 与 AI 导入支援</span></dd></div>
-</dl>
-<dl class="want more">
- <div><dt><span class="ja">入社時期</span><span class="zh">入职时间</span></dt><dd><span class="ja">ご相談に応じます（2027 年 1 月以降）</span><span class="zh">可商量（2027 年 1 月以后）</span></dd></div>
- <div><dt><span class="ja">就労資格</span><span class="zh">就业资格</span></dt><dd><span class="ja">内定後に「技術・人文知識・国際業務」へ変更予定（現在「留学」）</span><span class="zh">拿到内定后变更为“技术·人文知识·国际业务”（现在是留学）</span></dd></div>
-</dl>
-<h1><span class="ja"><span class="nw">身近な困りごとを見つけて、</span>使える道具に仕上げています。</span><span class="zh">发现身边的麻烦，<span class="nw">做成别人能用的工具。</span></span></h1>
-<p class="lead"><span class="ja">医学部を卒業し、いまは東京で日本語を学びながら、ノートアプリ Obsidian のプラグインを <b>8 本</b>公式の一覧に公開しています。<b>問題を見つける・要件を決める・画面を設計する・確かめる・公開する</b>までを自分で担当し、実装は AI コーディングツールに任せています。</span><span class="zh">医学本科毕业，现在在东京学日语，同时在笔记软件 Obsidian 的官方目录里公开了 <b>8 个插件</b>。<b>发现问题、定需求、设计界面、测试、发布</b>都由我负责，代码交给 AI 编程工具实现。</span></p>
-<ul class="facts">
- <li><span class="ja">医学士（臨床実習 約 48 週）</span><span class="zh">医学学士（临床实习约 48 周）</span></li>
- <li><span class="ja">日本語 JLPT N2（12 月 N1 受験）</span><span class="zh">日语 JLPT N2（12 月考 N1）</span></li>
- <li><span class="ja">英語 TOEIC 965</span><span class="zh">英语 TOEIC 965</span></li>
-</ul>
-
-<h2 class="first"><span class="ja">二つの事例</span><span class="zh">两个案例</span></h2>
-<p class="sub first"><span class="ja">どんな問題を見つけ、何を判断し、何を作り、どうなったか。</span><span class="zh">发现了什么问题，怎么判断，做了什么，结果如何。</span></p>
-<div class="cases">
- <a class="case vs" href="video-summary/">
-  <span class="shot"><img src="../video-summary/demo-poster.jpg" width="1920" height="1200" alt=""><span class="cap"><span class="ja">プラグインが作ったノート</span><span class="zh">插件生成的笔记</span></span></span>
-  <span class="b"><span class="t"><img src="../assets/icons/video-summary-light.svg" alt="">Video Summary</span>
-  <p><span class="ja">動画のリンクから、話された時刻付きの要点ノートを作る。自分用の自動化から 1 年半育て、その場で試せます。</span><span class="zh">从视频链接生成每条要点都带时间的笔记。从自用的自动化开始做了一年半，页面上可以直接试。</span></p>
-  <span class="m"><span><span class="num">175</span> <span class="ja">ダウンロード · 38 回公開</span><span class="zh">次下载 · 38 次发布</span></span><span><span class="ja">出力例を見る →</span><span class="zh">看输出示例 →</span></span></span></span>
- </a>
- <a class="case aa" href="ai-accounting/">
-  <img src="../ai-accounting/f/review.jpg" width="2330" height="1320" alt="">
-  <span class="b"><span class="t"><img src="../assets/icons/ai-accounting-light.svg" alt="">AI Accounting</span>
-  <p><span class="ja">レシートや明細から多通貨の家計簿を作る。AI は下書きだけ、記帳は人が確認してから。</span><span class="zh">用小票和账单记多币种的账。AI 只起草，人核对后才写进账本。</span></p>
-  <span class="m"><span><span class="num">117</span> <span class="ja">ダウンロード · 11 回公開</span><span class="zh">次下载 · 11 次发布</span></span><span><span class="ja">事例を読む →</span><span class="zh">看案例 →</span></span></span></span>
- </a>
+<div class="wrap in">
+ <div>
+  <p class="name">ABUDUHELILI ABUDUREHE MAN<small><span class="ja">アブドゥヘリリ　アブドゥレヘ　マン（Rex）</span><span class="zh">Rex</span></small></p>
+  <h1><span class="ja"><span class="nw">医学を学び、</span><br><span class="nw">道具をつくる。</span></span><span class="zh">学的是医学，<br>做的是工具。</span></h1>
+  <p class="me"><span class="ja">医学部を卒業し、いまは東京で日本語を学んでいます。困りごとを見つけ、画面を考え、試して、公開する。これまでに <b class="nw">8 本</b>、<b>1,733</b> ダウンロード。</span><span class="zh">医学本科毕业，现在在东京学日语。发现麻烦，设计界面，自己测试，再公开出来。到现在 <b>8 个</b>工具，<b>1,733</b> 次下载。</span></p>
+ </div>
+ <div class="scene" role="img" aria-label="AI Accounting：レシートと、記帳前の確認画面（架空の例）">
+  <span class="win"><img src="../ai-accounting/f/review.jpg" width="1920" height="873" alt=""></span>
+  <div class="slip" aria-hidden="true" lang="ja"><div class="paper"><strong>楓書房</strong><em>KAEDE BOOKS（デモ）<br>2026年11月15日 16:42</em><p><span>古本 雨の日の図書館</span><span>¥880</span></p><p><span>古本 Kyoto Stories</span><span>¥770</span></p><p><span>しおり（紅葉）</span><span>¥220</span></p><p class="r sm"><span>(内消費税等)</span><span>¥170</span></p><p class="tot"><span>合計</span><span>¥1,870</span></p><p class="sm"><span>現金</span><span>¥2,000</span></p><p class="sm"><span>お釣り</span><span>¥130</span></p></div></div>
+ </div>
+</div>
+<div class="wrap cap" id="works">
+ <h2><span class="ja"><span class="nw">AI が読み、</span><span class="nw">人が確かめる。</span></span><span class="zh">AI 先读，人来核对。</span></h2>
+ <div><p class="me"><span class="ja">レシートを撮ると、AI が下書きを作ります。確認するまで、家計簿には一行も書きません。</span><span class="zh">拍下小票，AI 起草一笔账。没核对之前，<span class="nw">账本里一行都不写。</span></span></p>
+ <a class="go" href="ai-accounting/"><span class="ja">AI Accounting の事例を読む</span><span class="zh">看 AI Accounting 的案例</span><svg viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></a></div>
+</div>
 </div>
 
-<div class="stats">
- <div><div class="v num">8</div><div class="k"><span class="ja">公式一覧に公開したプラグイン</span><span class="zh">个插件上了官方目录</span></div></div>
- <div><div class="v num">895</div><div class="k"><span class="ja">累計ダウンロード（更新を含む）</span><span class="zh">次累计下载（含更新）</span></div></div>
- <div><div class="v num">111</div><div class="k"><span class="ja">回の公開（GitHub リリース）</span><span class="zh">次发布（GitHub release）</span></div></div>
-</div>
+<section class="ch note"><div class="wrap in">
+ <div class="scene"><span class="win"><img src="img/note.jpg" width="1920" height="664" alt="Video Summary が作ったノート。要点ごとに動画の時刻が付いている" loading="lazy"></span><span class="stamp" aria-hidden="true">1:04:27</span></div>
+ <div class="txt">
+  <h2><span class="ja"><span class="nw">どの要点にも、</span><span class="nw">話された時刻。</span></span><span class="zh"><span class="nw">每条要点，</span><br><span class="nw">都带着那一秒。</span></span></h2>
+  <p><span class="ja">動画のリンクからノートを作ります。時刻を押せば、元の発言に戻って確かめられます。1 年半、毎日使いながら直してきました。</span><span class="zh">从视频链接生成笔记。点一下时间，就回到原话去核对。一年半里，每天边用边改。</span></p>
+  <a class="go" href="video-summary/"><span class="ja">Video Summary を試す</span><span class="zh">试试 Video Summary</span><svg viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></a>
+ </div>
+</div></section>
 
-<h2><span class="ja">ほかの 6 本</span><span class="zh">其他 6 个</span></h2>
-<table class="tbl">
- <thead><tr><th><span class="ja">名前</span><span class="zh">名称</span></th><th><span class="ja">何をするか</span><span class="zh">做什么</span></th><th class="n"><span class="ja">DL</span><span class="zh">下载</span></th><th class="n hide"><span class="ja">公開</span><span class="zh">发布</span></th></tr></thead>
- <tbody>
-  <tr><td><img src="../assets/icons/ai-assistant-suite-light.svg" alt=""><a href="https://github.com/Rexxall/obsidian-ai-assistant-suite">AI Assistant Suite</a></td><td><span class="ja">タイトル・タグ・フォルダ・整えた本文を AI が提案。チェックした行だけ反映し、いつでも取り消せる</span><span class="zh">AI 建议标题、标签、文件夹和整理后的正文；只写入勾选的行，随时可撤销</span></td><td class="n">149</td><td class="n hide">13</td></tr>
-  <tr><td><img src="../assets/icons/git-note-history-light.svg" alt=""><a href="../git-note-history/">Git Note History</a></td><td><span class="ja">ノートの Git 履歴を検索し、消した一文とそのコミットを見つけ、その部分だけ戻す</span><span class="zh">搜索笔记的 Git 历史，找到删掉的那句话和对应提交，只恢复那一段</span></td><td class="n">133</td><td class="n hide">18</td></tr>
-  <tr><td><img src="../assets/icons/polyglot-helper-light.svg" alt=""><a href="../polyglot-helper/">Polyglot Helper</a></td><td><span class="ja">読んでいる場所で英単語・日本語を引き、単語カードにして復習。活用形も原形に戻す</span><span class="zh">在阅读的地方查英语、日语生词，做成单词卡复习；变形也能还原成原形</span></td><td class="n">107</td><td class="n hide">12</td></tr>
-  <tr><td><img src="../assets/icons/japan-work-secretary-light.svg" alt=""><a href="https://github.com/Rexxall/japan-work-secretary">Japan Work Secretary</a></td><td><span class="ja">留学生のアルバイト管理。7 日間で 28 時間を超える前に警告し、給与明細どおりに計算する</span><span class="zh">留学生打工管理：任意 7 天快超过 28 小时前提醒，工资按工资单的算法计算</span></td><td class="n">75</td><td class="n hide">9</td></tr>
-  <tr><td><img src="../assets/icons/tasknotes-countdown-light.svg" alt=""><a href="../tasknotes-countdown/">TaskNotes Countdown</a></td><td><span class="ja">締切まで間に合うかを判定。1 日に必要な時間と、各ステップの開始日を出す</span><span class="zh">判断截止前还来不来得及：给出每天需要的时间和每一步最晚的开始日</span></td><td class="n">74</td><td class="n hide">3</td></tr>
-  <tr><td><img src="../assets/icons/pass-countdown-light.svg" alt=""><a href="https://github.com/Rexxall/obsidian-pass-countdown">Pass Countdown</a></td><td><span class="ja">回数券の残り回数・残り時間・次に使い始める日を表示し、期限前に通知する</span><span class="zh">显示次卡剩余次数、剩余时间和下一张的开始日，到期前提醒</span></td><td class="n">65</td><td class="n hide">7</td></tr>
- </tbody>
-</table>
-<p class="foot"><span class="ja">ダウンロード数は Obsidian 公式の統計（2026/11/29、更新を含み人数ではない）。公開回数は GitHub のリリース数。</span><span class="zh">下载数来自 Obsidian 官方统计（2026/11/29，含更新，不是人数）。发布次数是 GitHub release 数。</span></p>
+<section class="six">
+ <div class="wrap hd"><h2><span class="ja">ほかの 6 本。</span><span class="zh">其他 6 个。</span></h2><div class="arr"><button type="button" class="p" aria-label="前へ / 上一个" disabled><svg viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></button><button type="button" class="n" aria-label="次へ / 下一个"><svg viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></button></div></div>
+ <ul class="rail" tabindex="0" aria-label="ほかの 6 本">
+  <li style="--b:#d9cbc6;--f:#1d1d1f"><a href="https://github.com/Rexxall/japan-work-secretary"><h3><span class="ja">週 28 時間を超える前に、知らせる。</span><span class="zh">快超过每周 28 小时前，先提醒。</span></h3><span class="nm"><b>Japan Work Secretary</b><span>122 <span class="ja">ダウンロード</span><span class="zh">次下载</span></span></span><img class="pic fit" src="img/jws.jpg" width="1185" height="999" alt="" loading="lazy"></a></li>
+  <li style="--b:#1c1c20;--f:#f5f5f7"><a href="../tasknotes-countdown/"><h3><span class="ja">締切に、まだ間に合うか。</span><span class="zh">截止之前，还来不来得及。</span></h3><span class="nm"><b>TaskNotes Countdown</b><span>203 <span class="ja">ダウンロード</span><span class="zh">次下载</span></span></span><img class="pic" src="img/tnc.jpg" width="1842" height="1360" alt="" loading="lazy"></a></li>
+  <li style="--b:#0f2136;--f:#eaf3ff"><a href="../git-note-history/"><h3><span class="ja">消した一文を、見つけて戻す。</span><span class="zh">找回删掉的那句话。</span></h3><span class="nm"><b>Git Note History</b><span>250 <span class="ja">ダウンロード</span><span class="zh">次下载</span></span></span><img class="pic fit" src="img/gnh.jpg" width="880" height="493" alt="" loading="lazy"></a></li>
+  <li style="--b:#ff4f93;--f:#2a0014"><a href="../polyglot-helper/"><h3><span class="ja">読んでいる場所で、そのまま引く。</span><span class="zh">读到哪里，就在哪里查。</span></h3><span class="nm"><b>Polyglot Helper</b><span>180 <span class="ja">ダウンロード</span><span class="zh">次下载</span></span></span><img class="pic" src="img/pg.jpg" width="1572" height="704" alt="" loading="lazy"></a></li>
+  <li style="--b:#9fcfc8;--f:#0c2b28"><a href="https://github.com/Rexxall/obsidian-pass-countdown"><h3><span class="ja">回数券、あと何回。</span><span class="zh">次卡还剩几次。</span></h3><span class="nm"><b>Pass Countdown</b><span>125 <span class="ja">ダウンロード</span><span class="zh">次下载</span></span></span><img class="pic fit" src="img/pc.jpg" width="1592" height="552" alt="" loading="lazy"></a></li>
+  <li style="--b:#ece9e4;--f:#1d1d1f"><a href="https://github.com/Rexxall/obsidian-ai-assistant-suite"><h3><span class="ja">AI の提案は、選んだ分だけ。</span><span class="zh">AI 的建议，只收下你选的。</span></h3><span class="nm"><b>AI Assistant Suite</b><span>266 <span class="ja">ダウンロード</span><span class="zh">次下载</span></span></span><img class="pic fit" style="box-shadow:none" src="../assets/cabinet/aas.png" width="1164" height="860" alt="" loading="lazy"></a></li>
+ </ul>
+</section>
 
-<h2><span class="ja">経歴</span><span class="zh">背景</span></h2>
-<dl class="bg">
- <dt><span class="ja">学歴</span><span class="zh">学历</span></dt><dd><span class="ja">医学士（臨床医学・5 年制、臨床実習 約 48 週）。医療現場の用語と業務の流れを理解しています。</span><span class="zh">医学学士（临床医学五年制，临床实习约 48 周），熟悉医疗现场的术语和工作流程。</span></dd>
- <dt><span class="ja">いま</span><span class="zh">现在</span></dt><dd><span class="ja">東京の日本語学校に在学（2027 年 3 月修了予定）</span><span class="zh">在东京的日语学校就读（2027 年 3 月结业）</span></dd>
- <dt><span class="ja">担当の範囲</span><span class="zh">负责范围</span></dt><dd><span class="ja">要件・画面設計・動作確認・公開。実装は AI コーディングツール（Claude Code、Codex）</span><span class="zh">需求、界面设计、测试、发布。代码由 AI 编程工具（Claude Code、Codex）实现</span></dd>
-</dl>
-
-<div class="contact"><span><b><span class="ja">連絡先</span><span class="zh">联系方式</span></b></span><span class="mail">abuduhelili.a.man@gmail.com</span><a href="https://github.com/Rexxall">GitHub</a><a href="../"><span class="ja">プラグインのサイト</span><span class="zh">插件主页</span></a><span class="sig" style="margin-left:auto;font:italic 600 19px/1 Georgia,serif;color:var(--ink)">R.</span></div>
+<section class="about" id="about"><div class="wrap">
+ <h2><span class="ja"><span class="nw">医療の言葉がわかり、</span><span class="nw">AI を仕事に使える。</span></span><span class="zh">懂医疗的语言，<span class="nw">也会让 AI 干活。</span></span></h2>
+ <dl>
+  <div><dt><span class="ja">学歴</span><span class="zh">学历</span></dt><dd><span class="ja">医学士<small>臨床医学・5 年制、臨床実習 約 48 週</small></span><span class="zh">医学学士<small>临床医学五年制，临床实习约 48 周</small></span></dd></div>
+  <div><dt><span class="ja">語学</span><span class="zh">语言</span></dt><dd><span class="ja">日本語 N2、TOEIC 965<small>東京の日本語学校に在学（2027 年 3 月修了予定）</small></span><span class="zh">日语 N2，TOEIC 965<small>在东京的日语学校就读（2027 年 3 月结业）</small></span></dd></div>
+  <div><dt><span class="ja">担当</span><span class="zh">我负责的</span></dt><dd><span class="ja">要件・画面設計・確認・公開<small>実装は AI コーディングツール（Claude Code、Codex）</small></span><span class="zh">需求、界面、测试、发布<small>代码由 AI 编程工具实现（Claude Code、Codex）</small></span></dd></div>
+  <div><dt><span class="ja">希望職種</span><span class="zh">希望职种</span></dt><dd><span class="ja">安全性情報・メディカルライティング、臨床開発（CRA）、医療 IT・AI の導入支援</span><span class="zh">药品安全性信息、医学写作，临床开发（CRA），医疗 IT 与 AI 导入支援</span></dd></div>
+  <div><dt><span class="ja">入社時期</span><span class="zh">入职时间</span></dt><dd><span class="ja">ご相談に応じます<small>2027 年 1 月以降</small></span><span class="zh">可商量<small>2027 年 1 月以后</small></span></dd></div>
+  <div><dt><span class="ja">就労資格</span><span class="zh">就业资格</span></dt><dd><span class="ja">現在「留学」<small>内定後に「技術・人文知識・国際業務」へ変更予定</small></span><span class="zh">现在是“留学”<small>拿到内定后变更为“技术·人文知识·国际业务”</small></span></dd></div>
+ </dl>
+ <div class="end" id="contact"><span class="mail">abuduhelili.a.man@gmail.com</span><a href="https://github.com/Rexxall">GitHub</a><a href="../"><span class="ja">プラグインのサイト</span><span class="zh">插件主页</span></a></div>
+ <p class="src"><span class="ja">ダウンロード数は Obsidian 公式の統計（2026/12/26、更新を含み人数ではない）。画面の内容は架空の例。ノートの例：David Chalmers, UC Berkeley（CC BY）。</span><span class="zh">下载数来自 Obsidian 官方统计（2026/12/26，含更新，不是人数）。画面内容是虚构示例。笔记的例子：David Chalmers, UC Berkeley（CC BY）。</span></p>
+</div></section>
 </main>
 <script src="work.js"></script>
+<script>
+(()=>{const r=document.querySelector('.rail'),p=document.querySelector('.arr .p'),n=document.querySelector('.arr .n'),q=matchMedia('(prefers-reduced-motion:reduce)');
+const go=d=>r.scrollBy({left:d*(r.firstElementChild.offsetWidth+20),behavior:q.matches?'auto':'smooth'});
+p.onclick=()=>go(-1);n.onclick=()=>go(1);
+const u=()=>{p.disabled=r.scrollLeft<8;n.disabled=r.scrollLeft>r.scrollWidth-r.clientWidth-8};r.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
+</script>
 </body>
 </html>
