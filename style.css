@@ -100,6 +100,15 @@ h1 .dim{display:block;color:var(--dim);font-style:italic;font-weight:400}
 .p-tnc{--os:0;--pbg:#060606;--pink:#f4f4f0;--pfont:500 .8em/1.1 var(--mono);--pcase:uppercase;--ptrack:.12em}
 .p-noe{--pbg:#ece7df;--pink:#5b1a14;--pfont:italic 400 1em/1 var(--display)}
 .p-bun{--pbg:#f4f6f1;--pink:#1f4a33;--pfont:600 .9em/1 var(--text)}
+.p-tnc .ln{display:none!important}
+/* Encore: three lyric lines on a red stage, the one being sung is lit */
+.p-enc{--pbg:#8f1d18;--pink:#fbeee2;--pfont:600 1em/1 var(--cond);--pcase:uppercase;--ptrack:.03em}
+.lyr{position:absolute;left:7cqmin;right:7cqmin;top:11cqmin;display:grid;gap:5cqmin}
+.lyr i{height:5cqmin;border-radius:99px;background:currentColor;opacity:.32;width:62%}
+.lyr i:nth-child(2){width:88%;opacity:1}.lyr i:nth-child(3){width:46%}
+/* Ithaca: a ruled page with a red pen line under the name */
+.p-ith{--pbg:#f3ead9;--pink:#3a2a20;--pfont:italic 400 1em/1 var(--display)}
+.p-ith::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 80%,rgb(192 57 43/.5) 80%,rgb(192 57 43/.5) calc(80% + 1.5px),transparent calc(80% + 1.5px)),repeating-linear-gradient(transparent 0 calc(12.5% - 1px),rgb(58 42 32/.13) calc(12.5% - 1px) 12.5%);pointer-events:none}
 .p-pc .obj{left:50%;margin-left:-25cqmin}
 /* TaskNotes Countdown: its own count on a split-flap board */
 .flap{position:absolute;left:7cqmin;right:7cqmin;top:12cqmin;display:flex;gap:2.4cqmin;justify-content:center}

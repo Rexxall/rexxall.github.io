@@ -26,6 +26,10 @@
       notes: ["Paste an arXiv ID or drop a PDF, and you are reading page 1", "With your AI key, the concepts the paper assumes you know are underlined; press W for a plain-language rewrite in the margin", "Finish by saying what the paper did in your own words; the AI never writes it for you"] },
     bunmyaku: { media: { src: "assets/bunmyaku-light.jpg", dark: "assets/bunmyaku-dark.jpg", w: 2560, h: 1600, wide: true, max: 880 }, app: "https://rexxall.github.io/bunmyaku-nihongo/", repo: "bunmyaku-nihongo",
       notes: ["Any Japanese material, turned into a lesson pack", "Readings, vocabulary, grammar and listening in one desk", "Your material and keys are stored on your machine"] },
+    encore: { media: { src: "assets/encore.jpg", w: 2560, h: 1280, wide: true, max: 880 }, get: "https://github.com/Rexxall/encore-lyrics#install", repo: "encore-lyrics",
+      notes: ["Listens to what is sung and lines the lyrics up with it", "The original with a translation underneath, on YouTube and Bilibili", "Official videos work in Chrome on any computer; live videos need an Apple Silicon Mac"] },
+    ithaca: { media: { src: "assets/ithaca-light.jpg", dark: "assets/ithaca-dark.jpg", w: 1440, h: 900, wide: true, max: 880 }, get: "https://github.com/Rexxall/obsidian-ithaca/releases/latest", repo: "obsidian-ithaca",
+      notes: ["Red pen, paper slips and margin notes", "Six papers, light and dark", "Install it from the latest release on GitHub"] },
   };
   const REPO = {};
 
@@ -80,9 +84,14 @@
       wall.style.height = "";
       const H = wall.clientHeight;
       if (!W || !H) return;
-      squarify(items, 0, 0, W + gap, H + gap, out);
-      // every poster must stay readable; if the treemap can't promise that, hang them in columns
-      if (out.some(r => r.w - gap < 170 || r.h - gap < 140)) out = [];
+      // every poster must stay readable: raise the wall a little first, and only then hang them in columns
+      const tight = r => r.w - gap < 170 || r.h - gap < 140;
+      for (let h = H; h <= H * 1.6; h += 20) {
+        out = [];
+        squarify(items, 0, 0, W + gap, h + gap, out);
+        if (!out.some(tight)) { if (h > H) wall.style.height = h + "px"; break; }
+        out = [];
+      }
     }
     if (!out.length) out = columns(items, W, gap);
     out.forEach(r => {
@@ -242,6 +251,7 @@
     const repo = s ? s.repo : info.repo;
     const links = [];
     if (info.install) links.push(`<a class="btn" href="https://obsidian.md/plugins?id=${id}">Install in Obsidian</a>`);
+    if (info.get) links.push(`<a class="btn" href="${info.get}">Get it</a>`);
     if (info.app) links.push(`<a class="btn" href="${info.app}">Open</a>`);
     if (info.page) links.push(`<a href="${info.page}">The page</a>`);
     if (repo) links.push(`<a href="https://github.com/Rexxall/${repo}">Code</a>`);
