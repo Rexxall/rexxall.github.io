@@ -35,7 +35,7 @@
 html{background:var(--base)}
 body{margin:0;background:var(--base);color:var(--cream);font:16px/1.6 var(--f-ui);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.k{font:500 11px/1.4 var(--f-label);letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.k{font:500 13px/1.4 var(--f-label);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 
 /* top */
 .top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:12px;padding:20px var(--gut)}
@@ -50,17 +50,17 @@ a{color:inherit}
 .say{position:relative;z-index:2}
 .say h1{margin:0;font:600 clamp(44px,6.4vw,104px)/.9 var(--f-cond);letter-spacing:.005em;text-transform:uppercase;color:var(--night)}
 .say h1 span{display:block;color:var(--cream)}
-.say p{margin:26px 0 0;max-width:30ch;font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:rgb(23 11 10/.86)}
-.say .credit{margin-top:28px;color:rgb(23 11 10/.7);letter-spacing:.24em}
+.say p{margin:26px 0 0;max-width:30ch;font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:var(--cream)}
+.say .credit{margin-top:28px;color:var(--cream)}
 
 .sheet{position:relative;z-index:2;background:var(--night);padding:26px 20px 30px;border-radius:2px;transform:rotate(-2.2deg);box-shadow:0 30px 80px -30px rgb(0 0 0/.65)}
-.sheet .edge{display:flex;justify-content:space-between;font:500 9px/1 var(--f-label);letter-spacing:.3em;color:#7a6457;margin:0 2px 10px}
+.sheet .edge{display:flex;justify-content:space-between;font:500 12px/1 var(--f-label);letter-spacing:.2em;color:#a58c7c;margin:0 2px 10px}
 .strip{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;position:relative;padding:12px 0}
 .strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:5px;background:radial-gradient(circle,#3a2a24 1.6px,transparent 2px) 0 0/14px 5px repeat-x}
 .strip::before{top:2px}.strip::after{bottom:2px}
 .fr{position:relative;aspect-ratio:16/9;background:#2a1c18}
 .fr img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.82);transition:filter 1.2s var(--ease)}
-.fr .no{position:absolute;left:3px;bottom:-12px;font:500 8px/1 var(--f-label);letter-spacing:.12em;color:#6d5a50}
+.fr .no{position:absolute;left:3px;bottom:-14px;font:500 12px/1 var(--f-cond);letter-spacing:.06em;color:#a58c7c;background:var(--night);padding:0 5px 0 0}
 .fr.pick img{filter:none}
 .loop{position:absolute;inset:-34% -16%;width:132%;height:168%;overflow:visible;pointer-events:none;z-index:3}
 .loop path{fill:none;stroke:var(--crayon);stroke-width:4.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
@@ -91,13 +91,13 @@ a{color:inherit}
 /* III. then the whole page */
 .page{position:relative;background:var(--red);padding:clamp(72px,10vw,140px) var(--gut);display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);align-items:center;overflow:hidden}
 .page h2{margin:0;font:600 clamp(36px,4.6vw,72px)/.92 var(--f-cond);text-transform:uppercase;color:var(--night)}
-.page p{margin:20px 0 0;max-width:34ch;color:rgb(23 11 10/.86)}
+.page p{margin:20px 0 0;max-width:34ch;color:var(--cream)}
 .page figure{margin:0;position:relative}
 .page figure picture{display:block}
 .page figure{max-width:960px}
 .vid{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#000}
 .page figure .vid{border-radius:10px;box-shadow:0 40px 90px -30px rgb(23 11 10/.8)}
-.page figcaption{margin-top:12px;color:rgb(23 11 10/.7)}
+.page figcaption{margin-top:12px;color:var(--cream)}
 
 /* IV. how it runs */
 .how{background:var(--night);padding:clamp(64px,8vw,110px) var(--gut)}
@@ -119,7 +119,7 @@ a{color:inherit}
 .btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.98)}
 .foot .k a{text-decoration:none}
 .foot .sig{margin-left:auto;font:italic 400 22px/1 var(--f-display);color:var(--mute)}
-.foot .src{flex-basis:100%;font-size:12px;color:rgb(239 228 210/.45)}
+.foot .src{flex-basis:100%;font-size:13px;color:var(--mute)}
 
 @media (max-width:600px){.strip{grid-template-columns:repeat(3,1fr);row-gap:16px}.sheet{padding:20px 14px 24px}}
 @media (max-width:860px){
@@ -140,6 +140,7 @@ a{color:inherit}
 .sheet .edge .edge-sig{display:inline-flex;align-items:center;gap:.4em;letter-spacing:0}.sheet .edge .rx{width:1.5em;height:1.5em;margin:-.25em 0}.sheet .edge .rx .rx-a{animation:none}
 /* install from the first screen; on a phone the pill is the only nav item */
 .top nav{align-items:center}
+.top nav a:not(.get),.top>a{padding:12px 0}
 .top nav a.get{margin:0;padding:10px 18px;font:500 14px/1 var(--f-ui);letter-spacing:0;text-transform:none;white-space:nowrap}
 @media(max-width:820px){.top nav{display:flex}.top nav a:not(.get){display:none}}
 </style>

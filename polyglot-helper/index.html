@@ -35,7 +35,7 @@ html{background:var(--paper)}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-ui);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
-.k{font:400 12px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.k{font:400 13px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 
 .top{display:flex;align-items:center;gap:12px;padding:20px var(--gut)}
 .top img{width:30px;height:30px}
@@ -61,7 +61,7 @@ img{display:block;max-width:100%;height:auto}
 .card .h span{font:400 15px/1.2 var(--f-ja);color:var(--mute)}
 .card .m{margin:6px 0 0;font-size:16px;line-height:1.45}
 .card .form{margin:8px 0 0;font:400 13px/1.4 var(--f-mono);color:#c8104f}
-.card .s{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line);font:400 12px/1.4 var(--f-mono);color:var(--mute)}
+.card .s{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line);font:400 13px/1.4 var(--f-mono);color:var(--mute)}
 
 .hero h1{margin:0;font:800 clamp(40px,6.4vw,96px)/.95 var(--f-display);letter-spacing:-.025em;max-width:13ch}
 .hero h1 em{font-style:normal;color:var(--cobalt)}
@@ -117,6 +117,7 @@ img{display:block;max-width:100%;height:auto}
 /* Rex mark (L2): two eyes and a mouth, dot-dash-dot; 1em square so it takes the old R.'s font-size */.rx{display:inline-block;width:1em;height:1em;vertical-align:middle;fill:currentColor}.rx .rx-a{fill:var(--mark-red,#c8291c)}.rx .rx-a{transform-box:fill-box;transform-origin:center;animation:rx-wink .4s .7s 1 ease-in-out}@keyframes rx-wink{0%,100%{transform:scale(1)}30%,52%{transform:scale(1.1,.12)}}@media (prefers-reduced-motion:reduce){.rx .rx-a{animation:none}}
 /* install from the first screen; on a phone the pill is the only nav item */
 .top nav{align-items:center}
+.top nav a:not(.get),.top>a{padding:12px 0}
 .top nav a.get{margin:0;padding:10px 18px;font:500 14px/1 var(--f-ui);letter-spacing:0;text-transform:none;white-space:nowrap}
 @media(max-width:820px){.top nav{display:flex}.top nav a:not(.get){display:none}}
 </style>
