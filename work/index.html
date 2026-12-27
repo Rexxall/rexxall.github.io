@@ -7,7 +7,8 @@
 <title>作品集 · アブドゥヘリリ アブドゥレヘ マン</title>
 <meta name="title-ja" content="作品集 · アブドゥヘリリ アブドゥレヘ マン">
 <meta name="title-zh" content="作品集 · ABUDUHELILI ABUDUREHE MAN（Rex）">
-<meta name="description" content="医学部出身。身近な困りごとを見つけて、Obsidian のプラグインとして公開まで仕上げた 8 本の記録。">
+<meta name="title-en" content="Portfolio · ABUDUHELILI ABUDUREHE MAN (Rex)">
+<meta name="description" content="医学部出身。身近な困りごとを見つけて、Obsidian のプラグインとして公開まで仕上げた 15 本の記録。">
 <link rel="icon" href="../assets/icons/video-summary-light.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,11..96,500&text=0123456789%3A&display=swap">
@@ -26,7 +27,8 @@ body{max-width:none;padding:0;overflow-x:clip;font-size:17px;line-height:1.7}
 h1,h2{font-weight:600;letter-spacing:-.025em;text-wrap:balance;margin:0}
 h1{font-size:clamp(36px,4.3vw,62px);line-height:1.22;max-width:none}
 h2{font-size:clamp(30px,3.5vw,50px);line-height:1.26}
-:root:not([data-lang=zh]) :is(h1,h2){letter-spacing:-.045em;font-feature-settings:"palt"}
+:root[data-lang=ja] :is(h1,h2){letter-spacing:-.045em;font-feature-settings:"palt"}
+:root[data-lang=en] h1{font-size:clamp(34px,3.3vw,48px);line-height:1.16}:root[data-lang=en] h2{font-size:clamp(29px,3.2vw,46px);line-height:1.16}
 .go{display:inline-flex;align-items:center;gap:6px;margin-top:26px;font-weight:600;text-decoration:none;color:var(--acc);min-height:44px}
 .go svg{width:9px;height:14px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}.go:hover svg{transform:translateX(4px)}
 a:focus-visible,button:focus-visible,.rail:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
@@ -59,9 +61,9 @@ a:focus-visible,button:focus-visible,.rail:focus-visible{outline:2px solid var(-
 .note .txt{padding-left:24px}
 .note .scene{height:calc(var(--w)*.5)}
 .note .win{right:0;top:0}
-.stamp{position:absolute;right:28px;bottom:-.12em;font:italic 500 calc(var(--w)*.2)/1 "Bodoni Moda",Didot,"Times New Roman",serif;color:#e5422f;letter-spacing:-.045em;font-variant-numeric:lining-nums}
+.stamp{position:absolute;right:28px;bottom:-.12em;font:italic 500 calc(var(--w)*.2)/1 "Bodoni Moda",Didot,"Times New Roman",serif;color:#e03a26;letter-spacing:-.045em;font-variant-numeric:lining-nums}
 /* 3: the other six */
-.six{padding-bottom:clamp(80px,11vw,160px)}
+.six{padding:clamp(80px,11vw,160px) 0}
 .six .hd{display:flex;align-items:end;justify-content:space-between;gap:24px}
 .arr{display:flex;gap:10px}.arr button{width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:opacity .2s,transform .15s}
 .arr button:active{transform:scale(.94)}.arr button:disabled{opacity:.35;cursor:default}.arr svg{width:9px;height:15px}.arr .p svg{transform:scaleX(-1)}
@@ -76,7 +78,18 @@ a:focus-visible,button:focus-visible,.rail:focus-visible{outline:2px solid var(-
 .rail .pic.fit{width:calc(100% - 60px);bottom:32px}
 @media (hover:hover){.rail a:hover .pic{transform:translateY(-8px)}}
 /* 4: facts */
-.about{background:var(--stage);padding:clamp(80px,10vw,150px) 0 72px}
+.read{background:var(--stage)}.read .in{grid-template-columns:minmax(0,38fr) minmax(0,62fr)}.read .scene{height:calc(var(--w)*.49)}.read .win{right:0;top:0;background:#fff}
+.sky{position:relative;background:#000;color:#f5f5f7;overflow:clip;display:grid;align-items:end;height:min(56.25vw,100svh)}
+.sky>img,.sky>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sky>video{opacity:0;transition:opacity .8s}.sky>video.on{opacity:1}
+.sky .wrap{position:relative;padding:0 0 clamp(40px,5vw,72px)}.sky h2{text-shadow:0 0 30px #000,0 0 8px rgb(0 0 0/.7)}.sky p{margin-top:12px;color:#e2e2e8;text-shadow:0 0 14px #000,0 0 4px #000}
+.pp{position:absolute;z-index:1;right:max(var(--g),(100% - 1240px)/2);bottom:clamp(40px,5vw,72px);width:44px;height:44px;border:0;border-radius:50%;background:rgb(40 40 46/.8);cursor:pointer;display:grid;place-items:center}.pp[hidden]{display:none}
+.pp i{width:12px;height:14px;border:solid #fff;border-width:0 4px;box-sizing:border-box}.pp.off i{border-color:transparent transparent transparent #fff;border-width:7px 0 7px 12px;margin-left:3px}
+.wall{background:var(--stage);padding:clamp(80px,11vw,160px) 0}
+.wall ul{list-style:none;padding:0;margin-top:48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 28px}
+.wall a{display:block;text-decoration:none}.ph{display:block;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgb(0 0 0/.05)}
+.ph img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1)}@media (hover:hover){.wall a:hover img{transform:scale(1.02)}}
+.wall h3{margin-top:18px;font-size:20px;font-weight:600;letter-spacing:-.01em}.wall p{margin-top:2px;color:var(--ink2);font-size:16px;line-height:1.6;max-width:34em}
+.about{background:var(--bg);padding:clamp(80px,10vw,150px) 0 72px}
 .about dl{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 48px}
 .about dt{font-size:14px;color:var(--ink2)}.about dd{font-size:19px;line-height:1.6;font-weight:600;margin-top:4px}
 .about dd small{display:block;font-size:15px;font-weight:400;color:var(--ink2);margin-top:4px}
@@ -90,7 +103,7 @@ a:focus-visible,button:focus-visible,.rail:focus-visible{outline:2px solid var(-
 @keyframes put{from{transform:translate(-24px,-34px) rotate(-5deg)}}
 @supports (animation-timeline:view()){.stamp{animation:run linear both;animation-timeline:view();animation-range:cover}@keyframes run{from{transform:translateX(40px)}to{transform:translateX(-40px)}}}}
 @media (max-width:900px){
-.hero .wrap.in,.note .in{grid-template-columns:minmax(0,1fr);gap:36px;min-height:0}
+.hero .wrap.in,.note .in,.read .in{grid-template-columns:minmax(0,1fr);gap:36px;min-height:0}
 .hero .in{padding-top:16px}
 .top nav{display:none}.top .lang{margin-left:auto}
 .name{margin-bottom:16px}.me{margin-top:18px;font-size:16px}
@@ -98,9 +111,10 @@ a:focus-visible,button:focus-visible,.rail:focus-visible{outline:2px solid var(-
 .slip{left:max(0px,calc(100% + var(--g) - 620px));width:224px;font-size:10.4px;translate:0 -50%;rotate:-4deg}
 .cap{grid-template-columns:minmax(0,1fr);padding-top:36px}.cap .me{margin-top:14px}
 .note{--w:560px}.note .txt{order:-1;padding:0}.note .scene{height:270px}.note .win{right:auto;left:0}.stamp{right:10px;font-size:80px}
+.read{--w:660px}.read .scene{height:330px}.read .win{right:auto;left:0}.sky{height:min(82svh,760px)}.wall ul{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:28px}.ph{border-radius:18px}
 .arr{display:none}.rail{gap:14px;margin-top:28px}.rail li{height:450px;border-radius:24px}.rail a{padding:24px 24px 0}.rail h3{font-size:22px}.rail .pic{height:auto;left:24px;width:430px}.rail .pic.fit{width:calc(100% - 48px);bottom:28px}
 .about dl{grid-template-columns:1fr;gap:26px;margin-top:32px}.end{margin-top:64px}}
-@media (min-width:561px) and (max-width:900px){.about dl{grid-template-columns:1fr 1fr}}
+@media (min-width:561px) and (max-width:900px){.wall ul{grid-template-columns:1fr 1fr;gap:36px 20px}.about dl{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -108,14 +122,14 @@ a:focus-visible,button:focus-visible,.rail:focus-visible{outline:2px solid var(-
 <div class="hero case-aa">
 <header class="top wrap">
  <a class="sig" href="../" aria-label="Rex"><svg class="rx" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M97.4 81.5C92.2 98.2 73.6 107.3 55.9 101.8C38.1 96.4 27.9 78.3 33.1 61.6C38.2 44.9 56.8 35.8 74.6 41.3C92.4 46.8 102.6 64.8 97.4 81.5Z"/><path d="M56.8 147.1C96.2 173.3 149.5 176.3 193.7 161.6C200.6 159.3 212.3 155.2 218.2 151.2C223.2 147.7 230.1 149 233.6 154.1C237 159.1 235.8 166.1 230.7 169.5C227.1 172 223.8 175.1 220.3 177.6C212.2 183.4 203.6 188.5 194.6 192.8C144.5 216.7 78.1 217.4 30.9 185.9C20.1 178.7 17.2 164.3 24.4 153.5C31.5 142.8 46 139.9 56.8 147.1Z"/><path class="rx-a" d="M231.3 74.6C231.3 90.3 218.6 103 203 103C187.4 103 174.7 90.3 174.7 74.6C174.7 59 187.4 46.3 203 46.3C218.6 46.3 231.3 59 231.3 74.6Z"/></svg></a>
- <nav><a href="#works"><span class="ja">作品</span><span class="zh">作品</span></a><a href="#about"><span class="ja">経歴</span><span class="zh">背景</span></a><a href="#contact"><span class="ja">連絡先</span><span class="zh">联系</span></a></nav>
- <span class="lang" role="group" aria-label="言語 / 语言"><button type="button" data-l="ja" aria-pressed="true">日本語</button><button type="button" data-l="zh" aria-pressed="false">中文</button></span>
+ <nav><a href="#works"><span class="ja">作品</span><span class="zh">作品</span><span class="en">Work</span></a><a href="#about"><span class="ja">経歴</span><span class="zh">背景</span><span class="en">About</span></a><a href="#contact"><span class="ja">連絡先</span><span class="zh">联系</span><span class="en">Contact</span></a></nav>
+ <span class="lang" role="group" aria-label="Language"><button type="button" data-l="ja" aria-pressed="true">日本語</button><button type="button" data-l="zh" aria-pressed="false">中文</button><button type="button" data-l="en" aria-pressed="false">EN</button></span>
 </header>
 <div class="wrap in">
  <div>
-  <p class="name">ABUDUHELILI ABUDUREHE MAN<small><span class="ja">アブドゥヘリリ　アブドゥレヘ　マン（Rex）</span><span class="zh">Rex</span></small></p>
-  <h1><span class="ja"><span class="nw">医学を学び、</span><br><span class="nw">道具をつくる。</span></span><span class="zh">学的是医学，<br>做的是工具。</span></h1>
-  <p class="me"><span class="ja">医学部を卒業し、いまは東京で日本語を学んでいます。困りごとを見つけ、画面を考え、試して、公開する。これまでに <b class="nw">8 本</b>、<b>1,733</b> ダウンロード。</span><span class="zh">医学本科毕业，现在在东京学日语。发现麻烦，设计界面，自己测试，再公开出来。到现在 <b>8 个</b>工具，<b>1,733</b> 次下载。</span></p>
+  <p class="name">ABUDUHELILI ABUDUREHE MAN<small><span class="ja">アブドゥヘリリ　アブドゥレヘ　マン（Rex）</span><span class="zh">Rex</span><span class="en">Rex</span></small></p>
+  <h1><span class="ja"><span class="nw">医学を学び、</span><br><span class="nw">道具をつくる。</span></span><span class="zh">学的是医学，<br>做的是工具。</span><span class="en"><span class="nw">Trained in medicine.</span><br><span class="nw">I build tools.</span></span></h1>
+  <p class="me"><span class="ja">医学部を卒業し、いまは東京で日本語を学んでいます。困りごとを見つけ、画面を考え、試して、公開する。これまでに <b class="nw">15 本</b>を公開。Obsidian 公式一覧の 8 本で <b class="nw">1,733 ダウンロード</b>。</span><span class="zh">医学本科毕业，现在在东京学日语。发现麻烦，设计界面，自己测试，再公开出来。到现在公开了 <b>15 个</b>，其中 Obsidian 官方目录里的 8 个，一共 <b>1,733</b> 次下载。</span><span class="en">I finished medical school and now study Japanese in Tokyo. I find a problem, design the screens, test, and release. <b class="nw">15 projects</b> are public so far; the 8 in Obsidian’s official directory have <b class="nw">1,733 downloads</b>.</span></p>
  </div>
  <div class="scene" role="img" aria-label="AI Accounting：レシートと、記帳前の確認画面（架空の例）">
   <span class="win"><img src="../ai-accounting/f/review.jpg" width="1920" height="873" alt=""></span>
@@ -123,48 +137,84 @@ a:focus-visible,button:focus-visible,.rail:focus-visible{outline:2px solid var(-
  </div>
 </div>
 <div class="wrap cap" id="works">
- <h2><span class="ja"><span class="nw">AI が読み、</span><span class="nw">人が確かめる。</span></span><span class="zh">AI 先读，人来核对。</span></h2>
- <div><p class="me"><span class="ja">レシートを撮ると、AI が下書きを作ります。確認するまで、家計簿には一行も書きません。</span><span class="zh">拍下小票，AI 起草一笔账。没核对之前，<span class="nw">账本里一行都不写。</span></span></p>
- <a class="go" href="ai-accounting/"><span class="ja">AI Accounting の事例を読む</span><span class="zh">看 AI Accounting 的案例</span><svg viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></a></div>
+ <h2><span class="ja"><span class="nw">AI が読み、</span><span class="nw">人が確かめる。</span></span><span class="zh">AI 先读，人来核对。</span><span class="en"><span class="nw">AI reads it.</span> <span class="nw">A person checks it.</span></span></h2>
+ <div><p class="me"><span class="ja">レシートを撮ると、AI が下書きを作ります。確認するまで、家計簿には一行も書きません。</span><span class="zh">拍下小票，AI 起草一笔账。没核对之前，<span class="nw">账本里一行都不写。</span></span><span class="en">Photograph a receipt and AI drafts the entry. Until you have checked it, not one line goes into the ledger.</span></p>
+ <a class="go" href="ai-accounting/"><span class="ja">AI Accounting の事例を読む</span><span class="zh">看 AI Accounting 的案例</span><span class="en">Read the AI Accounting case</span><svg viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></a></div>
 </div>
 </div>
 
 <section class="ch note"><div class="wrap in">
  <div class="scene"><span class="win"><img src="img/note.jpg" width="1920" height="664" alt="Video Summary が作ったノート。要点ごとに動画の時刻が付いている" loading="lazy"></span><span class="stamp" aria-hidden="true">1:04:27</span></div>
  <div class="txt">
-  <h2><span class="ja"><span class="nw">どの要点にも、</span><span class="nw">話された時刻。</span></span><span class="zh"><span class="nw">每条要点，</span><br><span class="nw">都带着那一秒。</span></span></h2>
-  <p><span class="ja">動画のリンクからノートを作ります。時刻を押せば、元の発言に戻って確かめられます。1 年半、毎日使いながら直してきました。</span><span class="zh">从视频链接生成笔记。点一下时间，就回到原话去核对。一年半里，每天边用边改。</span></p>
-  <a class="go" href="video-summary/"><span class="ja">Video Summary を試す</span><span class="zh">试试 Video Summary</span><svg viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></a>
+  <h2><span class="ja"><span class="nw">どの要点にも、</span><span class="nw">話された時刻。</span></span><span class="zh"><span class="nw">每条要点，</span><br><span class="nw">都带着那一秒。</span></span><span class="en"><span class="nw">Every point,</span> <span class="nw">to the second.</span></span></h2>
+  <p><span class="ja">動画のリンクからノートを作ります。時刻を押せば、元の発言に戻って確かめられます。1 年半、毎日使いながら直してきました。</span><span class="zh">从视频链接生成笔记。点一下时间，就回到原话去核对。一年半里，每天边用边改。</span><span class="en">Turns a video link into notes. Click a time to go back to what was actually said. A year and a half of daily use and fixing.</span></p>
+  <a class="go" href="video-summary/"><span class="ja">Video Summary を試す</span><span class="zh">试试 Video Summary</span><span class="en">Try Video Summary</span><svg viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></a>
  </div>
 </div></section>
 
+<section class="ch read"><div class="wrap in">
+ <div class="txt">
+  <h2><span class="ja"><span class="nw">論文は、</span><span class="nw">自分の言葉で</span><span class="nw">言えるまで。</span></span><span class="zh"><span class="nw">读完一篇论文，</span><span class="nw">得能自己讲出来。</span></span><span class="en"><span class="nw">Read a paper until</span> <span class="nw">you can explain it.</span></span></h2>
+  <p><span class="ja">骨組み、精読、最後に三文。AI は要約を代わりに書きません。書いたあとで、足りないところを原文で示します。</span><span class="zh">先看骨架，再精读，最后写三句话。AI 不替你写总结，等你写完，再指出原文里漏掉的地方。</span><span class="en">Skeleton first, then a close read, then three sentences. AI never writes the summary for you. Once you have, it points to what you missed in the paper.</span></p>
+  <a class="go" href="https://rexxall.github.io/noesis-paper-companion/"><span class="ja">Noesis を開く</span><span class="zh">打开 Noesis</span><span class="en">Open Noesis</span><svg viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></a>
+ </div>
+ <div class="scene"><span class="win"><img src="img/noesis.jpg" width="1900" height="932" alt="Noesis: a medical paper on the left, three sentences in the reader's own words on the right" loading="lazy"></span></div>
+</div></section>
+
 <section class="six">
- <div class="wrap hd"><h2><span class="ja">ほかの 6 本。</span><span class="zh">其他 6 个。</span></h2><div class="arr"><button type="button" class="p" aria-label="前へ / 上一个" disabled><svg viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></button><button type="button" class="n" aria-label="次へ / 下一个"><svg viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></button></div></div>
- <ul class="rail" tabindex="0" aria-label="ほかの 6 本">
-  <li style="--b:#d9cbc6;--f:#1d1d1f"><a href="https://github.com/Rexxall/japan-work-secretary"><h3><span class="ja">週 28 時間を超える前に、知らせる。</span><span class="zh">快超过每周 28 小时前，先提醒。</span></h3><span class="nm"><b>Japan Work Secretary</b><span>122 <span class="ja">ダウンロード</span><span class="zh">次下载</span></span></span><img class="pic fit" src="img/jws.jpg" width="1185" height="999" alt="" loading="lazy"></a></li>
-  <li style="--b:#1c1c20;--f:#f5f5f7"><a href="../tasknotes-countdown/"><h3><span class="ja">締切に、まだ間に合うか。</span><span class="zh">截止之前，还来不来得及。</span></h3><span class="nm"><b>TaskNotes Countdown</b><span>203 <span class="ja">ダウンロード</span><span class="zh">次下载</span></span></span><img class="pic" src="img/tnc.jpg" width="1842" height="1360" alt="" loading="lazy"></a></li>
-  <li style="--b:#0f2136;--f:#eaf3ff"><a href="../git-note-history/"><h3><span class="ja">消した一文を、見つけて戻す。</span><span class="zh">找回删掉的那句话。</span></h3><span class="nm"><b>Git Note History</b><span>250 <span class="ja">ダウンロード</span><span class="zh">次下载</span></span></span><img class="pic fit" src="img/gnh.jpg" width="880" height="493" alt="" loading="lazy"></a></li>
-  <li style="--b:#ff4f93;--f:#2a0014"><a href="../polyglot-helper/"><h3><span class="ja">読んでいる場所で、そのまま引く。</span><span class="zh">读到哪里，就在哪里查。</span></h3><span class="nm"><b>Polyglot Helper</b><span>180 <span class="ja">ダウンロード</span><span class="zh">次下载</span></span></span><img class="pic" src="img/pg.jpg" width="1572" height="704" alt="" loading="lazy"></a></li>
-  <li style="--b:#9fcfc8;--f:#0c2b28"><a href="https://github.com/Rexxall/obsidian-pass-countdown"><h3><span class="ja">回数券、あと何回。</span><span class="zh">次卡还剩几次。</span></h3><span class="nm"><b>Pass Countdown</b><span>125 <span class="ja">ダウンロード</span><span class="zh">次下载</span></span></span><img class="pic fit" src="img/pc.jpg" width="1592" height="552" alt="" loading="lazy"></a></li>
-  <li style="--b:#ece9e4;--f:#1d1d1f"><a href="https://github.com/Rexxall/obsidian-ai-assistant-suite"><h3><span class="ja">AI の提案は、選んだ分だけ。</span><span class="zh">AI 的建议，只收下你选的。</span></h3><span class="nm"><b>AI Assistant Suite</b><span>266 <span class="ja">ダウンロード</span><span class="zh">次下载</span></span></span><img class="pic fit" style="box-shadow:none" src="../assets/cabinet/aas.png" width="1164" height="860" alt="" loading="lazy"></a></li>
+ <div class="wrap hd"><h2><span class="ja"><span class="nw">Obsidian プラグイン、</span><span class="nw">あと 6 本。</span></span><span class="zh"><span class="nw">Obsidian 插件，</span><span class="nw">还有 6 个。</span></span><span class="en"><span class="nw">Six more</span> <span class="nw">Obsidian plugins.</span></span></h2><div class="arr"><button type="button" class="p" aria-label="前へ / 上一个" disabled><svg viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></button><button type="button" class="n" aria-label="次へ / 下一个"><svg viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></button></div></div>
+ <ul class="rail" tabindex="0" aria-label="Obsidian plugins">
+  <li style="--b:#d9cbc6;--f:#1d1d1f"><a href="https://github.com/Rexxall/japan-work-secretary"><h3><span class="ja">週 28 時間を超える前に、知らせる。</span><span class="zh">快超过每周 28 小时前，先提醒。</span><span class="en">A warning before you pass 28 hours a week.</span></h3><span class="nm"><b>Japan Work Secretary</b><span>122 <span class="ja">ダウンロード</span><span class="zh">次下载</span><span class="en">downloads</span></span></span><img class="pic fit" src="img/jws.jpg" width="1185" height="999" alt="" loading="lazy"></a></li>
+  <li style="--b:#1c1c20;--f:#f5f5f7"><a href="../tasknotes-countdown/"><h3><span class="ja">締切に、まだ間に合うか。</span><span class="zh">截止之前，还来不来得及。</span><span class="en">Is there still time before the deadline?</span></h3><span class="nm"><b>TaskNotes Countdown</b><span>203 <span class="ja">ダウンロード</span><span class="zh">次下载</span><span class="en">downloads</span></span></span><img class="pic" src="img/tnc.jpg" width="1842" height="1360" alt="" loading="lazy"></a></li>
+  <li style="--b:#0f2136;--f:#eaf3ff"><a href="../git-note-history/"><h3><span class="ja">消した一文を、見つけて戻す。</span><span class="zh">找回删掉的那句话。</span><span class="en">Find the sentence you deleted, and bring it back.</span></h3><span class="nm"><b>Git Note History</b><span>250 <span class="ja">ダウンロード</span><span class="zh">次下载</span><span class="en">downloads</span></span></span><img class="pic fit" src="img/gnh.jpg" width="880" height="493" alt="" loading="lazy"></a></li>
+  <li style="--b:#ff4f93;--f:#2a0014"><a href="../polyglot-helper/"><h3><span class="ja">読んでいる場所で、そのまま引く。</span><span class="zh">读到哪里，就在哪里查。</span><span class="en">Look it up right where you are reading.</span></h3><span class="nm"><b>Polyglot Helper</b><span>180 <span class="ja">ダウンロード</span><span class="zh">次下载</span><span class="en">downloads</span></span></span><img class="pic" src="img/pg.jpg" width="1572" height="704" alt="" loading="lazy"></a></li>
+  <li style="--b:#9fcfc8;--f:#0c2b28"><a href="https://github.com/Rexxall/obsidian-pass-countdown"><h3><span class="ja">回数券、あと何回。</span><span class="zh">次卡还剩几次。</span><span class="en">How many visits are left on the pass.</span></h3><span class="nm"><b>Pass Countdown</b><span>125 <span class="ja">ダウンロード</span><span class="zh">次下载</span><span class="en">downloads</span></span></span><img class="pic fit" src="img/pc.jpg" width="1592" height="552" alt="" loading="lazy"></a></li>
+  <li style="--b:#ece9e4;--f:#1d1d1f"><a href="https://github.com/Rexxall/obsidian-ai-assistant-suite"><h3><span class="ja">AI の提案は、選んだ分だけ。</span><span class="zh">AI 的建议，只收下你选的。</span><span class="en">AI suggests. You take only what you pick.</span></h3><span class="nm"><b>AI Assistant Suite</b><span>266 <span class="ja">ダウンロード</span><span class="zh">次下载</span><span class="en">downloads</span></span></span><img class="pic fit" style="box-shadow:none" src="../assets/cabinet/aas.png" width="1164" height="860" alt="" loading="lazy"></a></li>
  </ul>
 </section>
 
+<section class="sky" id="sky"><img src="../assets/galaxy/poster.jpg" width="2560" height="1440" alt="A spiral galaxy drawn from the notes in my vault" loading="lazy"><button type="button" class="pp" hidden aria-label="Pause / 停止 / 暂停"><i></i></button>
+ <div class="wrap"><h2><span class="ja"><span class="nw">星ひとつが、</span><span class="nw">ノート一本。</span></span><span class="zh"><span class="nw">每颗星，</span><span class="nw">是一篇笔记。</span></span><span class="en"><span class="nw">Every star</span> <span class="nw">is a note.</span></span></h2><p><span class="ja">自分のノートのデータから描きました。渦のひと巻きが一年です。</span><span class="zh">用我自己笔记库的数据画的，转一圈是一年。</span><span class="en">Drawn from the data of my own notes. One turn of the spiral is a year.</span></p></div>
+</section>
+
+<section class="wall"><div class="wrap">
+ <h2><span class="ja"><span class="nw">ほかにも、</span><span class="nw">作って公開。</span></span><span class="zh"><span class="nw">还做了这些，</span><span class="nw">都能打开看。</span></span><span class="en"><span class="nw">More I have made</span> <span class="nw">and released.</span></span></h2>
+ <ul>
+  <li><a href="https://github.com/Rexxall/encore-lyrics"><span class="ph"><img src="img/encore.jpg" width="1640" height="820" alt="" loading="lazy"></span><h3>Encore</h3><p><span class="ja">ライブ映像に合わせて動く、対訳つきの歌詞。Chrome 拡張。</span><span class="zh">跟着现场版走的双语歌词，Chrome 扩展。</span><span class="en">Bilingual lyrics that keep up with live videos. Chrome extension.</span></p></a></li>
+  <li><a href="https://rexxall.github.io/learning-to-wait/"><span class="ph"><img src="img/ltw.jpg" width="1640" height="820" alt="" loading="lazy"></span><h3>Learning to Wait</h3><p><span class="ja">助けが先に来ると、人は待つようになるか。論文を読んで作った模擬実験。</span><span class="zh">帮助总是先到，人会不会学会等？读论文时做的模拟实验。</span><span class="en">If help always comes first, do people learn to wait? A simulation built while reading a paper.</span></p></a></li>
+  <li><a href="https://rexxall.github.io/bunmyaku-nihongo/"><span class="ph"><img src="img/bunmyaku.jpg" width="1640" height="929" alt="" loading="lazy"></span><h3>Bunmyaku</h3><p><span class="ja">手元の日本語教材が、読んで引いて聞ける学習机になる。</span><span class="zh">把手里的日语材料，变成能读、能查、能听的学习台。</span><span class="en">Turns any Japanese material into a desk for reading, looking up and listening.</span></p></a></li>
+  <li><a href="https://github.com/Rexxall/obsidian-ithaca"><span class="ph"><img src="img/ithaca.jpg" width="1440" height="816" alt="" loading="lazy"></span><h3>Ithaca</h3><p><span class="ja">手帳のような Obsidian テーマ。赤ペン、紙片、余白の書き込み。</span><span class="zh">手账样子的 Obsidian 主题：红笔、纸片、页边批注。</span><span class="en">A paper-notebook theme for Obsidian: red pen, paper slips, margin notes.</span></p></a></li>
+  <li><a href="https://github.com/Rexxall/obsidian-said-today"><span class="ph"><img src="img/said.jpg" width="1640" height="925" alt="" loading="lazy"></span><h3>Said Today</h3><p><span class="ja">AI に話したことを、その日の日記へ。通信なし、鍵は伏せる。</span><span class="zh">把当天对 AI 说过的话写进日记，不联网，自动遮住密钥。</span><span class="en">What you told AI today, in today’s diary. No network, keys removed.</span></p></a></li>
+  <li><a href="https://github.com/Rexxall/obsidian-evidence-inbox"><span class="ph"><img src="img/evidence.jpg" width="1640" height="925" alt="" loading="lazy"></span><h3>Evidence Inbox</h3><p><span class="ja">投稿を、出典と画像ごとノートに残す。</span><span class="zh">把一条帖子连同出处和图片存成笔记。</span><span class="en">Saves a post as a note, with its source and images.</span></p></a></li>
+ </ul>
+</div></section>
+
 <section class="about" id="about"><div class="wrap">
- <h2><span class="ja"><span class="nw">医療の言葉がわかり、</span><span class="nw">AI を仕事に使える。</span></span><span class="zh">懂医疗的语言，<span class="nw">也会让 AI 干活。</span></span></h2>
+ <h2><span class="ja"><span class="nw">医療の言葉がわかり、</span><span class="nw">AI を仕事に使える。</span></span><span class="zh">懂医疗的语言，<span class="nw">也会让 AI 干活。</span></span><span class="en"><span class="nw">I speak medicine,</span> <span class="nw">and put AI to work.</span></span></h2>
  <dl>
-  <div><dt><span class="ja">学歴</span><span class="zh">学历</span></dt><dd><span class="ja">医学士<small>臨床医学・5 年制、臨床実習 約 48 週</small></span><span class="zh">医学学士<small>临床医学五年制，临床实习约 48 周</small></span></dd></div>
-  <div><dt><span class="ja">語学</span><span class="zh">语言</span></dt><dd><span class="ja">日本語 N2、TOEIC 965<small>東京の日本語学校に在学（2027 年 3 月修了予定）</small></span><span class="zh">日语 N2，TOEIC 965<small>在东京的日语学校就读（2027 年 3 月结业）</small></span></dd></div>
-  <div><dt><span class="ja">担当</span><span class="zh">我负责的</span></dt><dd><span class="ja">要件・画面設計・確認・公開<small>実装は AI コーディングツール（Claude Code、Codex）</small></span><span class="zh">需求、界面、测试、发布<small>代码由 AI 编程工具实现（Claude Code、Codex）</small></span></dd></div>
-  <div><dt><span class="ja">希望職種</span><span class="zh">希望职种</span></dt><dd><span class="ja">安全性情報・メディカルライティング、臨床開発（CRA）、医療 IT・AI の導入支援</span><span class="zh">药品安全性信息、医学写作，临床开发（CRA），医疗 IT 与 AI 导入支援</span></dd></div>
-  <div><dt><span class="ja">入社時期</span><span class="zh">入职时间</span></dt><dd><span class="ja">ご相談に応じます<small>2027 年 1 月以降</small></span><span class="zh">可商量<small>2027 年 1 月以后</small></span></dd></div>
-  <div><dt><span class="ja">就労資格</span><span class="zh">就业资格</span></dt><dd><span class="ja">現在「留学」<small>内定後に「技術・人文知識・国際業務」へ変更予定</small></span><span class="zh">现在是“留学”<small>拿到内定后变更为“技术·人文知识·国际业务”</small></span></dd></div>
+  <div><dt><span class="ja">学歴</span><span class="zh">学历</span><span class="en">Education</span></dt><dd><span class="ja">医学士<small>臨床医学・5 年制、臨床実習 約 48 週</small></span><span class="zh">医学学士<small>临床医学五年制，临床实习约 48 周</small></span><span class="en">Medical degree<small>Five-year clinical medicine programme, about 48 weeks of hospital rotations</small></span></dd></div>
+  <div><dt><span class="ja">語学</span><span class="zh">语言</span><span class="en">Languages</span></dt><dd><span class="ja">日本語 N2、TOEIC 965<small>東京の日本語学校に在学（2027 年 3 月修了予定）</small></span><span class="zh">日语 N2，TOEIC 965<small>在东京的日语学校就读（2027 年 3 月结业）</small></span><span class="en">Japanese JLPT N2, TOEIC 965<small>At a Japanese language school in Tokyo (until March 2027)</small></span></dd></div>
+  <div><dt><span class="ja">担当</span><span class="zh">我负责的</span><span class="en">My part</span></dt><dd><span class="ja">要件・画面設計・確認・公開<small>実装は AI コーディングツール（Claude Code、Codex）</small></span><span class="zh">需求、界面、测试、发布<small>代码由 AI 编程工具实现（Claude Code、Codex）</small></span><span class="en">Requirements, interface design, testing, release<small>Code written with AI coding tools (Claude Code, Codex)</small></span></dd></div>
+  <div><dt><span class="ja">希望職種</span><span class="zh">希望职种</span><span class="en">Looking for</span></dt><dd><span class="ja">安全性情報・メディカルライティング、臨床開発（CRA）、医療 IT・AI の導入支援</span><span class="zh">药品安全性信息、医学写作，临床开发（CRA），医疗 IT 与 AI 导入支援</span><span class="en">Drug safety, medical writing, clinical development (CRA), bringing IT and AI into healthcare</span></dd></div>
+  <div><dt><span class="ja">入社時期</span><span class="zh">入职时间</span><span class="en">Start date</span></dt><dd><span class="ja">ご相談に応じます<small>2027 年 1 月以降</small></span><span class="zh">可商量<small>2027 年 1 月以后</small></span><span class="en">Open to discussion<small>From January 2027</small></span></dd></div>
+  <div><dt><span class="ja">就労資格</span><span class="zh">就业资格</span><span class="en">Work status</span></dt><dd><span class="ja">現在「留学」<small>内定後に「技術・人文知識・国際業務」へ変更予定</small></span><span class="zh">现在是“留学”<small>拿到内定后变更为“技术·人文知识·国际业务”</small></span><span class="en">Currently on a Student visa<small>Will change to Engineer / Specialist in Humanities / International Services after an offer</small></span></dd></div>
  </dl>
- <div class="end" id="contact"><span class="mail">abuduhelili.a.man@gmail.com</span><a href="https://github.com/Rexxall">GitHub</a><a href="../"><span class="ja">プラグインのサイト</span><span class="zh">插件主页</span></a></div>
- <p class="src"><span class="ja">ダウンロード数は Obsidian 公式の統計（2026/12/26、更新を含み人数ではない）。画面の内容は架空の例。ノートの例：David Chalmers, UC Berkeley（CC BY）。</span><span class="zh">下载数来自 Obsidian 官方统计（2026/12/26，含更新，不是人数）。画面内容是虚构示例。笔记的例子：David Chalmers, UC Berkeley（CC BY）。</span></p>
+ <div class="end" id="contact"><span class="mail">abuduhelili.a.man@gmail.com</span><a href="https://github.com/Rexxall">GitHub</a><a href="../"><span class="ja">プラグインのサイト</span><span class="zh">插件主页</span><span class="en">Plugin site</span></a></div>
+ <p class="src"><span class="ja">ダウンロード数は Obsidian 公式の統計（2026/12/26、更新を含み人数ではない）。画面の内容は架空の例。ノートの例：David Chalmers, UC Berkeley（CC BY）。論文の例：Ioannidis JPA, PLoS Med 2005（CC BY）。</span><span class="zh">下载数来自 Obsidian 官方统计（2026/12/26，含更新，不是人数）。画面内容是虚构示例。笔记的例子：David Chalmers, UC Berkeley（CC BY）。论文的例子：Ioannidis JPA, PLoS Med 2005（CC BY）。</span><span class="en">Downloads from Obsidian’s official statistics (26 Dec 2026; updates included, not a count of people). Screens show made-up data. Note example: David Chalmers, UC Berkeley (CC BY). Paper example: Ioannidis JPA, PLoS Med 2005 (CC BY).</span></p>
 </div></section>
 </main>
 <script src="work.js"></script>
+<script>
+(()=>{const s=document.getElementById('sky'),b=s.querySelector('.pp'),d='../assets/galaxy/',small=matchMedia('(max-width:700px)').matches;let v,stop=false;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData)||!('IntersectionObserver' in window))return;
+const play=()=>v.play().catch(()=>{stop=true;b.classList.add('off')});
+new IntersectionObserver(e=>{const on=e[e.length-1].isIntersecting;
+if(on&&!v){v=document.createElement('video');Object.assign(v,{muted:true,loop:true,playsInline:true});v.setAttribute('aria-hidden','true');
+v.innerHTML=small?`<source src="${d}loop-small.mp4" type="video/mp4">`:`<source src="${d}loop-av1.mp4" type='video/mp4; codecs="av01.0.12M.10"'><source src="${d}loop.mp4" type="video/mp4">`;
+v.addEventListener('playing',()=>{v.classList.add('on');b.hidden=false},{once:true});s.querySelector('img').after(v)}
+if(v&&!stop)on?play():v.pause()},{threshold:.15}).observe(s);
+b.onclick=()=>{stop=!stop;b.classList.toggle('off',stop);b.setAttribute('aria-label',stop?'Play / 再生 / 播放':'Pause / 停止 / 暂停');stop?v.pause():play()}})();
+</script>
 <script>
 (()=>{const r=document.querySelector('.rail'),p=document.querySelector('.arr .p'),n=document.querySelector('.arr .n'),q=matchMedia('(prefers-reduced-motion:reduce)');
 const go=d=>r.scrollBy({left:d*(r.firstElementChild.offsetWidth+20),behavior:q.matches?'auto':'smooth'});
